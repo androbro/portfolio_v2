@@ -3,7 +3,7 @@
 Portfolio site: Next.js 15 app in `nextjs-portfolio/`, content from Sanity (studio in `studio-portfolio/`, project `axkik9qd`, dataset `production`).
 
 - The site reads Sanity with `@sanity/client` (queries use `defineQuery` from `groq`). Do not add `next-sanity` or `sanity` to the site: they pull the whole CMS into it.
-- The studio runs Sanity 6. After changing schemas or upgrading it, deploy with `npm run deploy:sanity` (needs a Sanity login).
+- The studio runs Sanity 6 in the repo, but the hosted studio is not redeployed (content is rarely edited, and the website does not depend on it). Only mention `npm run deploy:sanity` when a schema change needs to reach the hosted studio.
 
 ## Git workflow
 
