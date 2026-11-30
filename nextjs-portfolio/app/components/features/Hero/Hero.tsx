@@ -1,6 +1,6 @@
 import { client } from "@/app/sanity/client";
 import { allExperienceQuery, allProjectsQuerySimple } from "@/app/sanity/lib/queries"; // Import queries
-import type { SanityDocument } from "next-sanity";
+import type { SanityDocument } from "@sanity/client";
 import { HeroClient } from "./HeroClient";
 
 const options = { next: { revalidate: 30 } };

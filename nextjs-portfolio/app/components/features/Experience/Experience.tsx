@@ -1,6 +1,6 @@
 import { client } from "@/app/sanity/client";
 import { allExperienceQuery } from "@/app/sanity/lib/queries";
-import type { SanityDocument } from "next-sanity";
+import type { SanityDocument } from "@sanity/client";
 import { ExperienceClient, type ExperienceItem } from "./ExperienceClient";
 
 // Query and options for Sanity

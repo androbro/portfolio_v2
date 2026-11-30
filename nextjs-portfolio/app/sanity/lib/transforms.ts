@@ -1,6 +1,6 @@
+import type { SanityDocument } from "@sanity/client";
 // Import the specific type for Sanity image sources if available
 import type { SanityImageSource } from "@sanity/image-url/lib/types/types";
-import type { SanityDocument } from "next-sanity";
 // Assuming you have this helper setup, adjust path if necessary
 import { urlForImage } from "./image";
 
