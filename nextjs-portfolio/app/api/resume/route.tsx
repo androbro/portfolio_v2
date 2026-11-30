@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { ResumeTemplate } from "@/app/components/pdf/ResumeTemplate";
 import { client } from "@/app/sanity/client";
 import {
@@ -7,6 +8,7 @@ import {
 } from "@/app/sanity/lib/queries";
 import Anthropic from "@anthropic-ai/sdk";
 import { renderToBuffer } from "@react-pdf/renderer";
+import { unstable_cache } from "next/cache";
 import { NextResponse } from "next/server";
 
 // Increase serverless function timeout to 60 seconds for translation
@@ -14,23 +16,76 @@ export const maxDuration = 60;
 
 const options = { next: { revalidate: 30 } };
 
-async function translateToDutch(data: any): Promise<any> {
-	// Hardcoded Dutch bio (no translation needed)
-	const dutchBio = `Ik ben een frontend engineer gespecialiseerd in het bouwen van moderne, robuuste web- en mobiele applicaties met React, React Native en Angular. Mijn focus ligt op het leveren van snelle, intuïtieve interfaces die aansluiten bij echte gebruikersnoden en bedrijfsdoelstellingen.
-Momenteel verdiep ik me verder in React en TypeScript om te groeien naar full-stack React development en om anderen beter te kunnen begeleiden en ondersteunen.`;
+// Bump when the prompt or model changes, so cached translations are redone
+const TRANSLATION_VERSION = "1";
 
+type DutchTranslation = {
+	title?: string;
+	workExperiences: {
+		role?: string;
+		company?: string;
+		description?: unknown;
+		responsibilities?: unknown;
+	}[];
+	projects: { title?: string; description?: unknown }[];
+	education?: { degree?: string; institution?: string }[];
+	interests?: string[];
+};
+
+async function requestDutchTranslation(contentToTranslate: string): Promise<DutchTranslation> {
 	const apiKey = process.env.ANTHROPIC_API_KEY || process.env.Claude_key;
 
 	if (!apiKey) {
-		console.error('ANTHROPIC_API_KEY not found in environment variables');
-		throw new Error('ANTHROPIC_API_KEY environment variable is not set');
+		console.error("ANTHROPIC_API_KEY not found in environment variables");
+		throw new Error("ANTHROPIC_API_KEY environment variable is not set");
 	}
 
-	console.log('Starting Dutch translation...');
+	console.log("Starting Dutch translation...");
 
 	const anthropic = new Anthropic({
 		apiKey: apiKey,
 	});
+
+	const message = await anthropic.messages.create({
+		model: "claude-haiku-4-5-20251001",
+		max_tokens: 3000,
+		messages: [
+			{
+				role: "user",
+				content: `You are a professional Dutch copywriter translating a resume from English to Dutch. Your goal is to create natural, human-sounding Dutch text that reads as if it was originally written in Dutch by a native speaker.
+
+TRANSLATION GUIDELINES:
+1. DO NOT translate technical terms: Keep programming languages, frameworks, tools, and technologies in English (React, TypeScript, Next.js, Angular, JavaScript, CSS, Node.js, Git, Docker, AWS, etc.)
+2. DO NOT translate literally: Rewrite sentences naturally as a Dutch speaker would express them
+3. Use professional but conversational Dutch that feels authentic and human
+4. Maintain the same meaning and tone, but adapt the phrasing to sound natural in Dutch
+5. Keep company names in their original form
+6. Maintain the JSON structure exactly as provided - only translate the text values, keep all keys in English
+
+TECHNICAL REQUIREMENTS:
+- Return ONLY the JSON object, without any markdown formatting, code blocks, or additional text
+- Do not wrap the response in \`\`\`json\`\`\` tags
+- Maintain exact JSON structure
+
+Here's the resume content to translate:\n\n${contentToTranslate}`,
+			},
+		],
+	});
+
+	console.log('Translation completed successfully');
+
+	// Extract text and strip markdown code blocks if present
+	let responseText = message.content[0].type === "text" ? message.content[0].text : "{}";
+
+	// Remove markdown code blocks (```json ... ``` or ``` ... ```)
+	responseText = responseText.replace(/```json\s*/g, '').replace(/```\s*/g, '').trim();
+
+	return JSON.parse(responseText) as DutchTranslation;
+}
+
+async function translateToDutch(data: any): Promise<any> {
+	const dutchBio = `Ik ben een frontend engineer gespecialiseerd in het bouwen van moderne, robuuste web- en mobiele applicaties met React, React Native en Angular. Mijn focus ligt op het leveren van snelle, intuïtieve interfaces die aansluiten bij echte gebruikersnoden en bedrijfsdoelstellingen.
+Momenteel verdiep ik me verder in React en TypeScript om te groeien naar full-stack React development en om anderen beter te kunnen begeleiden en ondersteunen.`;
 
 	const contentToTranslate = JSON.stringify({
 		title: data.title,
@@ -51,42 +106,17 @@ Momenteel verdiep ik me verder in React en TypeScript om te groeien naar full-st
 		interests: data.interests,
 	});
 
+	// Cache the translation by content hash: Claude is only called again when the
+	// resume content (or TRANSLATION_VERSION) changes. Errors are thrown, so they are never cached.
+	const contentHash = createHash("sha256").update(contentToTranslate).digest("hex");
+	const getCachedTranslation = unstable_cache(
+		() => requestDutchTranslation(contentToTranslate),
+		["resume-dutch-translation", TRANSLATION_VERSION, contentHash],
+		{ revalidate: false, tags: ["resume-dutch-translation"] },
+	);
+
 	try {
-		const message = await anthropic.messages.create({
-			model: "claude-haiku-4-5-20251001",
-			max_tokens: 3000,
-			messages: [
-				{
-					role: "user",
-					content: `You are a professional Dutch copywriter translating a resume from English to Dutch. Your goal is to create natural, human-sounding Dutch text that reads as if it was originally written in Dutch by a native speaker.
-
-TRANSLATION GUIDELINES:
-1. DO NOT translate technical terms: Keep programming languages, frameworks, tools, and technologies in English (React, TypeScript, Next.js, Angular, JavaScript, CSS, Node.js, Git, Docker, AWS, etc.)
-2. DO NOT translate literally: Rewrite sentences naturally as a Dutch speaker would express them
-3. Use professional but conversational Dutch that feels authentic and human
-4. Maintain the same meaning and tone, but adapt the phrasing to sound natural in Dutch
-5. Keep company names in their original form
-6. Maintain the JSON structure exactly as provided - only translate the text values, keep all keys in English
-
-TECHNICAL REQUIREMENTS:
-- Return ONLY the JSON object, without any markdown formatting, code blocks, or additional text
-- Do not wrap the response in \`\`\`json\`\`\` tags
-- Maintain exact JSON structure
-
-Here's the resume content to translate:\n\n${contentToTranslate}`,
-				},
-			],
-		});
-
-		console.log('Translation completed successfully');
-
-		// Extract text and strip markdown code blocks if present
-		let responseText = message.content[0].type === "text" ? message.content[0].text : "{}";
-
-		// Remove markdown code blocks (```json ... ``` or ``` ... ```)
-		responseText = responseText.replace(/```json\s*/g, '').replace(/```\s*/g, '').trim();
-
-		const translatedContent = JSON.parse(responseText);
+		const translatedContent = await getCachedTranslation();
 
 		return {
 			...data,
@@ -113,8 +143,8 @@ Here's the resume content to translate:\n\n${contentToTranslate}`,
 			interests: translatedContent.interests || data.interests,
 		};
 	} catch (error) {
-		console.error('Translation error:', error);
-		throw new Error(`Translation failed: ${error instanceof Error ? error.message : 'Unknown error'}`);
+		console.error("Translation error:", error);
+		throw new Error(`Translation failed: ${error instanceof Error ? error.message : "Unknown error"}`);
 	}
 }
 
