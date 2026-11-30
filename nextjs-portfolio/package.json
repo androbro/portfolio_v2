@@ -18,7 +18,7 @@
     "gsap": "^3.12.7",
     "lenis": "^1.2.3",
     "motion": "^12.6.2",
-    "next": "15.2.6",
+    "next": "15.5.29",
     "next-sanity": "^9.9.9",
     "posthog-js": "^1.236.0",
     "posthog-node": "^4.11.5",

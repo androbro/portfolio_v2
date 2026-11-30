@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useMotionValue } from "motion/react";
+import { type Variants, motion, useMotionValue } from "motion/react";
 import { useEffect } from "react";
 import { useCursorContext } from "./CursorContext";
 import "./cursor.css";
@@ -11,7 +11,7 @@ export function Cursor() {
 	const cursorY = useMotionValue(-100);
 
 	// Different cursor animations
-	const variants = {
+	const variants: Variants = {
 		// Default cursor state when entering the page
 		cursorEnter: {
 			border: "1px solid var(--accent)",

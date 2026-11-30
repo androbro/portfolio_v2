@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import { type TargetAndTransition, motion } from "motion/react";
 
 interface ScrollArrowProps {
 	duration?: number;
@@ -24,7 +24,7 @@ export function ScrollArrow({
 	};
 
 	// SVG container animation
-	const svgContainerAnimation = {
+	const svgContainerAnimation: Record<"initial" | "animate", TargetAndTransition> = {
 		initial: { opacity: 0, y: 0 },
 		animate: {
 			opacity: [0, 1, 1, 1, 0],
@@ -39,7 +39,7 @@ export function ScrollArrow({
 	};
 
 	// Path outline drawing animation
-	const pathAnimation = {
+	const pathAnimation: Record<"initial" | "animate", TargetAndTransition> = {
 		initial: { pathLength: 0, fillOpacity: 0 },
 		animate: {
 			pathLength: [0, 1, 1, 1, 0],

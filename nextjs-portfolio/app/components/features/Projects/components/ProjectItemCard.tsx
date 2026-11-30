@@ -71,7 +71,7 @@ export function ProjectItemCard({
 		type: "tween",
 		duration: 0.5,
 		ease: "easeInOut",
-	};
+	} as const;
 
 	return (
 		<motion.div

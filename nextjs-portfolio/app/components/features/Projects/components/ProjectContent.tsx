@@ -10,9 +10,9 @@ interface ProjectContentProps {
 	project: ProjectItem;
 	isExpanded: boolean;
 	smoothTransition: {
-		type: string;
+		type: "tween";
 		duration: number;
-		ease: string;
+		ease: "easeInOut";
 	};
 	handleNavigate: (e: React.MouseEvent | React.KeyboardEvent) => void;
 	handleCollapse: (e: React.MouseEvent) => void;

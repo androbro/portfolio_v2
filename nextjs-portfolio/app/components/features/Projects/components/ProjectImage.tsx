@@ -8,9 +8,9 @@ interface ProjectImageProps {
 	project: ProjectItem;
 	isExpanded: boolean;
 	smoothTransition: {
-		type: string;
+		type: "tween";
 		duration: number;
-		ease: string;
+		ease: "easeInOut";
 	};
 }
 

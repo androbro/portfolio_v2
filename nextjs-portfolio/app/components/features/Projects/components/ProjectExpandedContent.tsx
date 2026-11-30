@@ -6,9 +6,9 @@ import { motion } from "motion/react";
 interface ProjectExpandedContentProps {
 	project: ProjectItem;
 	smoothTransition: {
-		type: string;
+		type: "tween";
 		duration: number;
-		ease: string;
+		ease: "easeInOut";
 	};
 }
 
