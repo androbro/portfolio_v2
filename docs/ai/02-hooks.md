@@ -346,6 +346,6 @@ export function useAuth() {
    - Consider using error boundaries for component-level errors
 
 5. **Testing**
-   - Write tests for custom hooks using `@testing-library/react-hooks`
+   - There is no test suite yet; see `03-testing.md` for how to verify hooks
    - Test all possible states
    - Test edge cases 

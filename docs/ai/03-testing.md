@@ -1,305 +1,52 @@
-# Testing Guidelines
+# Testing and Verification
 
-## Test Structure
+## Current state
 
-- Use Jest and React Testing Library for tests
-- Place test files alongside the component/function to test (e.g., `Button.tsx` and `Button.test.tsx`)
-- Follow the Arrange-Act-Assert pattern
-- Use descriptive test names
+There is no automated test suite in this project (no Jest, Vitest or Playwright setup).
+Changes are verified with type checking, linting, a production build and a manual check in the browser.
 
-## Component Testing
+## Before every push
 
-For React components, focus on testing behavior, not implementation details:
+Run these in `nextjs-portfolio/`. All must pass, because a push to `master` deploys to production.
 
-```tsx
-// components/ui/Button.test.tsx
-import { render, screen, fireEvent } from "@testing-library/react";
-import { Button } from "./Button";
-
-describe("Button", () => {
-  test("renders with default props", () => {
-    // Arrange
-    render(<Button>Click me</Button>);
-    
-    // Act
-    const button = screen.getByRole("button", { name: /click me/i });
-    
-    // Assert
-    expect(button).toBeInTheDocument();
-    expect(button).toHaveClass("bg-primary");
-  });
-  
-  test("applies custom className", () => {
-    // Arrange
-    render(<Button className="test-class">Click me</Button>);
-    
-    // Assert
-    expect(screen.getByRole("button")).toHaveClass("test-class");
-  });
-  
-  test("calls onClick handler when clicked", () => {
-    // Arrange
-    const handleClick = jest.fn();
-    render(<Button onClick={handleClick}>Click me</Button>);
-    
-    // Act
-    fireEvent.click(screen.getByRole("button"));
-    
-    // Assert
-    expect(handleClick).toHaveBeenCalledTimes(1);
-  });
-  
-  test("renders as disabled when disabled prop is true", () => {
-    // Arrange
-    render(<Button disabled>Click me</Button>);
-    
-    // Assert
-    expect(screen.getByRole("button")).toBeDisabled();
-  });
-  
-  test("applies variant classes correctly", () => {
-    // Arrange
-    render(<Button variant="destructive">Delete</Button>);
-    
-    // Assert
-    expect(screen.getByRole("button")).toHaveClass("bg-destructive");
-  });
-});
+```bash
+npx tsc --noEmit
 ```
 
-## Hook Testing
-
-For testing custom hooks:
-
-```tsx
-// hooks/useToggle.test.ts
-import { renderHook, act } from "@testing-library/react-hooks";
-import { useToggle } from "./useToggle";
-
-describe("useToggle", () => {
-  test("should initialize with default value (false)", () => {
-    // Arrange & Act
-    const { result } = renderHook(() => useToggle());
-    
-    // Assert
-    expect(result.current[0]).toBe(false);
-  });
-  
-  test("should initialize with the provided value", () => {
-    // Arrange & Act
-    const { result } = renderHook(() => useToggle(true));
-    
-    // Assert
-    expect(result.current[0]).toBe(true);
-  });
-  
-  test("should toggle the value when toggle function is called", () => {
-    // Arrange
-    const { result } = renderHook(() => useToggle(false));
-    
-    // Act
-    act(() => {
-      result.current[1]();
-    });
-    
-    // Assert
-    expect(result.current[0]).toBe(true);
-    
-    // Act again
-    act(() => {
-      result.current[1]();
-    });
-    
-    // Assert again
-    expect(result.current[0]).toBe(false);
-  });
-});
+```bash
+npm run build
 ```
 
-## Utility Function Testing
-
-For testing utility functions:
-
-```tsx
-// utils/formatDate.test.ts
-import { formatDate } from "./formatDate";
-
-describe("formatDate", () => {
-  test("formats date in the expected format", () => {
-    // Arrange
-    const date = new Date("2023-01-15T12:30:00Z");
-    
-    // Act
-    const result = formatDate(date);
-    
-    // Assert
-    expect(result).toBe("Jan 15, 2023");
-  });
-  
-  test("handles string date input", () => {
-    // Act
-    const result = formatDate("2023-01-15T12:30:00Z");
-    
-    // Assert
-    expect(result).toBe("Jan 15, 2023");
-  });
-  
-  test("returns 'Invalid date' for invalid input", () => {
-    // Act
-    const result = formatDate("not-a-date");
-    
-    // Assert
-    expect(result).toBe("Invalid date");
-  });
-});
+```bash
+npx biome check app
 ```
 
-## Testing API Calls
+- `npm run build` also runs the type check. If it fails, do not push.
+- Biome currently reports existing errors. Do not add new ones: compare the error count before and after your change.
+- `npm run lint` runs `biome check --write`, which rewrites files. Use `npx biome check app` when you only want to see the issues.
 
-Mock API calls with Jest:
+## Manual check
 
-```tsx
-// services/api.test.ts
-import { fetchProjects } from "./api";
+Start the site with `npm run dev` in `nextjs-portfolio/` and check the parts your change touches:
 
-// Mock fetch globally
-global.fetch = jest.fn();
+| Area | What to check |
+| --- | --- |
+| Home page `/` | Hero, About, Tech stack, Experience, Projects and Contact sections render and animate |
+| Project detail `/projects/[slug]` | Content from Sanity loads, screenshots and links work |
+| Resume download | `/api/resume?lang=english` and `/api/resume?lang=dutch` return a PDF |
+| Retro theme | Toggle works, `.modern-only` elements are hidden, layout does not break |
+| Mobile | Check below 1024px: Projects switches to the mobile card layout (`useMediaQuery("(min-width: 1024px)")`) |
 
-describe("API functions", () => {
-  beforeEach(() => {
-    jest.resetAllMocks();
-  });
-  
-  test("fetchProjects returns data on successful fetch", async () => {
-    // Arrange
-    const mockProjects = [
-      { id: "1", title: "Project 1" },
-      { id: "2", title: "Project 2" }
-    ];
-    
-    // Mock fetch implementation
-    (global.fetch as jest.Mock).mockResolvedValueOnce({
-      ok: true,
-      json: async () => mockProjects,
-    });
-    
-    // Act
-    const result = await fetchProjects();
-    
-    // Assert
-    expect(result).toEqual(mockProjects);
-    expect(global.fetch).toHaveBeenCalledWith("/api/projects");
-    expect(global.fetch).toHaveBeenCalledTimes(1);
-  });
-  
-  test("fetchProjects throws error on fetch failure", async () => {
-    // Arrange
-    (global.fetch as jest.Mock).mockResolvedValueOnce({
-      ok: false,
-      status: 404,
-      statusText: "Not Found"
-    });
-    
-    // Act & Assert
-    await expect(fetchProjects()).rejects.toThrow("HTTP error! Status: 404");
-    expect(global.fetch).toHaveBeenCalledWith("/api/projects");
-  });
-});
-```
+## Environment
 
-## Integration Testing
+- Content comes from Sanity project `axkik9qd`, dataset `production` (see `app/sanity/client.ts`). No env var is needed to read it.
+- The resume API needs `ANTHROPIC_API_KEY`. Without it, the resume route throws.
+- PostHog analytics needs `NEXT_PUBLIC_POSTHOG_KEY`. Without it, the site still works.
 
-Use integration tests to test how multiple components work together:
+## After a push
 
-```tsx
-// features/projects/ProjectList.test.tsx
-import { render, screen, waitFor } from "@testing-library/react";
-import { ProjectList } from "./ProjectList";
-import * as api from "@/services/api";
+Vercel builds every push to `master`. Check that the production deployment reaches `READY` and that there are no new runtime errors in the Vercel dashboard.
 
-// Mock the API module
-jest.mock("@/services/api");
+## If automated tests are added later
 
-describe("ProjectList", () => {
-  const mockProjects = [
-    { id: "1", title: "Project 1", description: "Description 1" },
-    { id: "2", title: "Project 2", description: "Description 2" }
-  ];
-  
-  beforeEach(() => {
-    jest.resetAllMocks();
-  });
-  
-  test("renders loading state initially", () => {
-    // Arrange
-    (api.fetchProjects as jest.Mock).mockResolvedValueOnce(mockProjects);
-    
-    // Act
-    render(<ProjectList />);
-    
-    // Assert
-    expect(screen.getByText(/loading/i)).toBeInTheDocument();
-  });
-  
-  test("renders projects after loading", async () => {
-    // Arrange
-    (api.fetchProjects as jest.Mock).mockResolvedValueOnce(mockProjects);
-    
-    // Act
-    render(<ProjectList />);
-    
-    // Assert
-    await waitFor(() => {
-      expect(screen.queryByText(/loading/i)).not.toBeInTheDocument();
-    });
-    
-    expect(screen.getByText("Project 1")).toBeInTheDocument();
-    expect(screen.getByText("Project 2")).toBeInTheDocument();
-    expect(api.fetchProjects).toHaveBeenCalledTimes(1);
-  });
-  
-  test("renders error message when API call fails", async () => {
-    // Arrange
-    const errorMessage = "Failed to fetch projects";
-    (api.fetchProjects as jest.Mock).mockRejectedValueOnce(new Error(errorMessage));
-    
-    // Act
-    render(<ProjectList />);
-    
-    // Assert
-    await waitFor(() => {
-      expect(screen.queryByText(/loading/i)).not.toBeInTheDocument();
-    });
-    
-    expect(screen.getByText(/error/i)).toBeInTheDocument();
-    expect(screen.getByText(errorMessage)).toBeInTheDocument();
-  });
-});
-```
-
-## Test Best Practices
-
-1. **Focus on user behavior**
-   - Test from the user's perspective
-   - Use `getByRole`, `getByLabelText`, etc. instead of `getByTestId`
-   - Write tests that verify behavior, not implementation details
-
-2. **Keep tests independent**
-   - Each test should be self-contained
-   - Avoid shared state between tests
-   - Reset mocks between tests
-
-3. **Use meaningful assertions**
-   - Test the right aspects of the component/function
-   - Include positive and negative test cases
-   - Test edge cases and error paths
-
-4. **Maintain test readability**
-   - Use descriptive test names
-   - Follow the Arrange-Act-Assert pattern
-   - Extract repeated setup code into helper functions
-
-5. **Run tests as part of CI/CD**
-   - Run tests automatically on each commit
-   - Include test coverage metrics
-   - Fail builds when tests fail 
+Not set up yet. If tests are added, prefer Vitest with React Testing Library and jsdom: they work with the existing TypeScript and ESM setup without a Babel config. Put test files next to the code they test (`Component.test.tsx`) and add an `npm test` script.

@@ -91,9 +91,9 @@ Reference: [docs/ai/forms.md]
 
 ### 5. Testing and Optimization
 
-Reference: [docs/ai/testing.md]
+Reference: [docs/ai/03-testing.md](03-testing.md)
 
-- Write tests for components and API routes
+- Verify with type check, build, Biome and a manual check (no test suite yet)
 - Optimize images and loading performance
 - Add error handling and loading states
 
