@@ -1,25 +1,29 @@
 # Project rules
 
+Portfolio site: Next.js 15 app in `nextjs-portfolio/`, content from Sanity (studio in `studio-portfolio/`, project `axkik9qd`, dataset `production`).
+
 ## Git workflow
 
 - Always commit and push straight to `master` (the default branch). Do not create feature branches or pull requests.
-- Pushing to `master` deploys to production on Vercel, so run `npm run build` in `nextjs-portfolio` before every push and only push when it passes.
+- Pushing to `master` deploys to production on Vercel, so verify (see below) before every push and only push when it passes.
 
-## Code conventions
+## Verify before pushing
 
-- Animations: only use `motion` (import from `motion/react`), never `framer-motion`.
+There is no automated test suite. Run in `nextjs-portfolio/`:
 
-## Coding guidelines
+- `npm run build` (includes the type check). Must pass.
+- `npx biome check app`. There are existing errors; do not add new ones. (`npm run lint` rewrites files, so don't use it just to check.)
+- For visual changes, run `npm run dev` and check the touched parts: home page, `/projects/[slug]`, retro theme toggle, mobile layout below 1024px, and the resume PDF (`/api/resume?lang=english` and `?lang=dutch`, needs `ANTHROPIC_API_KEY`).
 
-Read the relevant guide in `docs/ai/` before working on that area:
+## Styling
 
-- [General guidelines](docs/ai/00-general-guidelines.md)
-- [Components](docs/ai/01-components.md)
-- [Hooks](docs/ai/02-hooks.md)
-- [Testing and verification](docs/ai/03-testing.md)
-- [Project planning](docs/ai/04-project-planning.md)
-- [Next.js App Router](docs/ai/05-next-app-router.md)
-- [Project examples](docs/ai/06-project-examples.md)
-- [Styling (Tailwind, themes, motion)](docs/ai/07-styling.md)
-- [Advanced React patterns](docs/ai/08-advanced-patterns.md)
-- [Avoid deep nesting](docs/ai/09-avoid-deep-nesting.md)
+- Tailwind CSS v4. Theme tokens are CSS variables in `app/globals.css` under `:root` and `@theme inline`. Use token classes (`text-accent`, `bg-accent`, `border-accent`) instead of hardcoded colors.
+- No CSS-in-JS and no CSS Modules. Global CSS only in `app/globals.css` and `app/components/ui/Cursor/cursor.css`.
+- Retro theme: `data-theme="retro"` on `<html>`. Put retro overrides in `app/globals.css` under `[data-theme="retro"]`. Use the `modern-only` class to hide elements in retro mode.
+- Use `style={{}}` only for runtime values such as motion values. Static styles go in Tailwind classes.
+- Watch the global rules in `app/globals.css`: every `section` has 6rem side padding, and `body` has `cursor: none` for the custom cursor.
+
+## Animations
+
+- Only use `motion` (import from `motion/react`), never `framer-motion`. GSAP is used for the hero animations.
+- Give transitions literal types (`as const`) and type variant objects with motion's `Variants` / `TargetAndTransition`. Plain `string` types break the build.
