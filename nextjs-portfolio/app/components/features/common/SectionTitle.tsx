@@ -3,7 +3,7 @@ import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 
 export function SectionTitle({ title }: { title: string }) {
-	const sectionRef = useRef<HTMLElement>(null);
+	const sectionRef = useRef<HTMLDivElement>(null);
 
 	const { scrollYProgress } = useScroll({
 		target: sectionRef,
@@ -12,7 +12,7 @@ export function SectionTitle({ title }: { title: string }) {
 	const titleOpacity = useTransform(scrollYProgress, [0, 0.1, 1], [0, 1, 1]);
 	const titleY = useTransform(scrollYProgress, [0, 0.1, 1], [50, 0, 0]);
 	return (
-		<div className="flex items-center gap-4 mb-12">
+		<div ref={sectionRef} className="flex items-center gap-4 mb-12">
 			<motion.div
 				className="text-accent"
 				animate={{

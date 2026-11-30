@@ -97,7 +97,7 @@ function formatPeriod(period: string): string {
 }
 
 export function ExperienceClient({ experiences }: ExperienceClientProps) {
-	const sectionRef = useRef<HTMLElement>(null);
+	const sectionRef = useRef<HTMLDivElement>(null);
 
 	const { scrollYProgress } = useScroll({
 		target: sectionRef,
@@ -105,7 +105,7 @@ export function ExperienceClient({ experiences }: ExperienceClientProps) {
 	});
 
 	return (
-		<div id="experience" className="flex items-center justify-center py-20">
+		<div id="experience" ref={sectionRef} className="flex items-center justify-center py-20">
 			<div className="content-container md:w-4xl lg:w-6xl xl:w-7xl">
 				<div className="relative">
 					<SectionTitle title="Work Experience" />
