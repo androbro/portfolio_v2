@@ -75,48 +75,29 @@ export function Cursor() {
 			animateCursor("cursorLeave");
 		};
 
-		// Set up button hover effects
-		const setupButtonHoverEffects = () => {
-			const buttons = document.querySelectorAll('a, button, [role="button"], input[type="submit"]');
-
-			for (const button of buttons) {
-				button.addEventListener("mouseenter", () => {
-					animateCursor("buttonHover");
-				});
-
-				button.addEventListener("mouseleave", () => {
-					animateCursor("cursorEnter");
-				});
-			}
-		};
-
-		// Set up text hover effects
-		const setupTextHoverEffects = () => {
-			const textElements = document.querySelectorAll("p, h1, h2, h3, h4, h5, h6, span");
-
-			for (const element of textElements) {
-				element.addEventListener("mouseenter", () => {
-					animateCursor("textHover");
-				});
-
-				element.addEventListener("mouseleave", () => {
-					animateCursor("cursorEnter");
-				});
+		// One delegated listener instead of listeners on every element: it also covers
+		// elements rendered later (expanded project cards, project pages).
+		const hoverHandler = (e: MouseEvent) => {
+			const target = e.target as Element | null;
+			if (target?.closest('a, button, [role="button"], input[type="submit"]')) {
+				animateCursor("buttonHover");
+			} else if (target?.closest("p, h1, h2, h3, h4, h5, h6, span")) {
+				animateCursor("textHover");
+			} else {
+				animateCursor("cursorEnter");
 			}
 		};
 
 		// Add event listeners
 		window.addEventListener("mousemove", mouseMoveHandler);
+		document.addEventListener("mouseover", hoverHandler);
 		document.body.addEventListener("mouseenter", mouseEnterHandler);
 		document.body.addEventListener("mouseleave", mouseLeaveHandler);
-
-		// Setup hover effects
-		setupButtonHoverEffects();
-		setupTextHoverEffects();
 
 		// Cleanup event listeners on unmount
 		return () => {
 			window.removeEventListener("mousemove", mouseMoveHandler);
+			document.removeEventListener("mouseover", hoverHandler);
 			document.body.removeEventListener("mouseenter", mouseEnterHandler);
 			document.body.removeEventListener("mouseleave", mouseLeaveHandler);
 		};

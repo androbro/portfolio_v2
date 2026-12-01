@@ -2,19 +2,46 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export function Navbar() {
 	const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+	const menuRef = useRef<HTMLElement>(null);
+	const buttonRef = useRef<HTMLButtonElement>(null);
 
 	const toggleMobileMenu = () => {
 		setMobileMenuOpen(!mobileMenuOpen);
 	};
 
+	const closeMenu = () => setMobileMenuOpen(false);
+
+	// Close on Escape and on clicks outside the menu (the toggle button handles itself)
+	useEffect(() => {
+		if (!mobileMenuOpen) return;
+
+		const handleKeyDown = (e: KeyboardEvent) => {
+			if (e.key === "Escape") setMobileMenuOpen(false);
+		};
+		const handlePointerDown = (e: PointerEvent) => {
+			const target = e.target as Node;
+			if (menuRef.current?.contains(target) || buttonRef.current?.contains(target)) return;
+			setMobileMenuOpen(false);
+		};
+
+		document.addEventListener("keydown", handleKeyDown);
+		document.addEventListener("pointerdown", handlePointerDown);
+		return () => {
+			document.removeEventListener("keydown", handleKeyDown);
+			document.removeEventListener("pointerdown", handlePointerDown);
+		};
+	}, [mobileMenuOpen]);
+
 	return (
 		<>
 			{/* Hamburger Menu Button */}
 			<button
+				ref={buttonRef}
 				type="button"
 				className="fixed top-8 right-8 text-white z-50"
 				onClick={toggleMobileMenu}
@@ -115,6 +142,7 @@ export function Navbar() {
 			<AnimatePresence>
 				{mobileMenuOpen && (
 					<motion.header
+						ref={menuRef}
 						className="fixed right-0 top-0 h-full w-[300px] bg-black/95 backdrop-blur-md z-40 flex flex-col p-8 pt-24"
 						initial={{ x: "100%" }}
 						animate={{ x: 0 }}
@@ -126,6 +154,7 @@ export function Navbar() {
 							<span className="text-white/60 text-sm uppercase tracking-wider">Social</span>
 							<div className="flex flex-col gap-3">
 								<Link
+									onClick={closeMenu}
 									href="https://github.com/androbro"
 									target="_blank"
 									className="text-white hover:text-accent transition-colors"
@@ -133,6 +162,7 @@ export function Navbar() {
 									Github
 								</Link>
 								<Link
+									onClick={closeMenu}
 									href="https://www.linkedin.com/in/koendevulder"
 									target="_blank"
 									className="text-white hover:text-accent transition-colors"
@@ -147,6 +177,7 @@ export function Navbar() {
 							<span className="text-white/60 text-sm uppercase tracking-wider">Menu</span>
 							<div className="flex flex-col gap-3">
 								<Link
+									onClick={closeMenu}
 									href="/#hero"
 									className="text-white hover:text-accent transition-colors flex items-center gap-2"
 								>
@@ -154,6 +185,7 @@ export function Navbar() {
 									Home
 								</Link>
 								<Link
+									onClick={closeMenu}
 									href="/#about"
 									className="text-white hover:text-accent transition-colors flex items-center gap-2"
 								>
@@ -161,6 +193,7 @@ export function Navbar() {
 									About Me
 								</Link>
 								<Link
+									onClick={closeMenu}
 									href="/#tech-stack"
 									className="text-white hover:text-accent transition-colors flex items-center gap-2"
 								>
@@ -168,6 +201,7 @@ export function Navbar() {
 									Tech Stack
 								</Link>
 								<Link
+									onClick={closeMenu}
 									href="/#experience"
 									className="text-white hover:text-accent transition-colors flex items-center gap-2"
 								>
@@ -175,6 +209,7 @@ export function Navbar() {
 									Experience
 								</Link>
 								<Link
+									onClick={closeMenu}
 									href="/#projects"
 									className="text-white hover:text-accent transition-colors flex items-center gap-2"
 								>
@@ -188,6 +223,7 @@ export function Navbar() {
 						<div className="flex flex-col gap-4 mt-auto">
 							<span className="text-white/60 text-sm uppercase tracking-wider">Get in touch</span>
 							<a
+								onClick={closeMenu}
 								href="mailto:devulderk@gmail.com"
 								className="text-white hover:text-accent transition-colors"
 							>

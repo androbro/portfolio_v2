@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { createContext, useContext, useState } from "react";
+import { createContext, useCallback, useContext, useMemo, useRef, useState } from "react";
 
 interface CursorContextType {
 	initialCursorVariant: string;
@@ -28,24 +28,27 @@ interface CursorContextProviderProps {
 export const CursorContextProvider = ({ children }: CursorContextProviderProps) => {
 	const [initialCursorVariant, setInitialCursorVariant] = useState("");
 	const [animateCursorVariant, setAnimateCursorVariant] = useState("");
+	const currentVariantRef = useRef("");
 
-	// This function allows for smooth transitions between cursor states
-	const animateCursor = (variant: string) => {
-		setInitialCursorVariant(animateCursorVariant);
+	// Stable function (useCallback with no deps) so effects that use it don't re-run on every
+	// cursor change. Skips updates when the variant is already active.
+	const animateCursor = useCallback((variant: string) => {
+		if (currentVariantRef.current === variant) return;
+		setInitialCursorVariant(currentVariantRef.current);
 		setAnimateCursorVariant(variant);
-	};
+		currentVariantRef.current = variant;
+	}, []);
 
-	return (
-		<CursorContext.Provider
-			value={{
-				initialCursorVariant,
-				setInitialCursorVariant,
-				animateCursorVariant,
-				setAnimateCursorVariant,
-				animateCursor,
-			}}
-		>
-			{children}
-		</CursorContext.Provider>
+	const value = useMemo(
+		() => ({
+			initialCursorVariant,
+			setInitialCursorVariant,
+			animateCursorVariant,
+			setAnimateCursorVariant,
+			animateCursor,
+		}),
+		[initialCursorVariant, animateCursorVariant, animateCursor],
 	);
+
+	return <CursorContext.Provider value={value}>{children}</CursorContext.Provider>;
 };

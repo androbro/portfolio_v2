@@ -44,9 +44,9 @@ export function ProjectContent({
 		return () => window.removeEventListener("resize", checkTruncation);
 	}, [isExpanded]);
 
-	const handleClick = async (e: React.MouseEvent | React.KeyboardEvent) => {
+	const handleClick = (e: React.MouseEvent) => {
 		setIsLoading(true);
-		await handleNavigate(e);
+		handleNavigate(e);
 	};
 
 	return (
@@ -124,7 +124,6 @@ export function ProjectContent({
 					layout="position"
 					type="button"
 					onClick={handleClick}
-					onKeyDown={handleClick}
 					disabled={isLoading}
 					className="px-3 py-2 rounded-md bg-accent/10 text-accent hover:bg-accent/20 transition-all flex items-center gap-1 shadow-sm relative overflow-hidden"
 					whileHover={{ scale: 1.05 }}

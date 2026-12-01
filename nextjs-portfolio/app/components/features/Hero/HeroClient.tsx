@@ -41,7 +41,7 @@ export function HeroClient({
 		>
 			<div className="content-container md:w-4xl lg:w-6xl xl:w-7xl">
 				{/* Arrow Animation */}
-				<ScrollArrow />
+				<ScrollArrow className="hidden md:block absolute bottom-20 left-1/2 -translate-x-1/2 z-0" />
 				<div className="flex flex-col items-start md:items-start">
 					<Heading />
 					<Bio />

@@ -62,18 +62,20 @@ const experiencePortableTextComponents: PortableTextComponents = {
 	},
 };
 
-// Format date from "YYYY-MM-DD" to "Month YYYY"
+// Format "YYYY-MM-DD - YYYY-MM-DD" or "YYYY-MM-DD - Present" to "Month YYYY - Month YYYY"
 function formatPeriod(period: string): string {
-	// Check if the period string follows the expected format
-	const dateRangePattern = /(\d{4}-\d{2}-\d{2})\s*-\s*(\d{4}-\d{2}-\d{2})/;
+	const dateRangePattern = /^(\d{4}-\d{2}-\d{2})\s*-\s*(\d{4}-\d{2}-\d{2}|Present)$/;
 	const match = period.match(dateRangePattern);
 
 	if (!match) return period; // Return original if not matching expected format
 
-	const [_, startDate, endDate] = match;
+	const [, startDate, endDate] = match;
 
+	// Read year and month straight from the string: new Date("YYYY-MM-DD") is UTC,
+	// which shows the previous month for visitors west of UTC.
 	const formatDate = (dateStr: string) => {
-		const date = new Date(dateStr);
+		if (dateStr === "Present") return "Present";
+		const [year, month] = dateStr.split("-").map(Number);
 		const monthNames = [
 			"January",
 			"February",
@@ -88,9 +90,7 @@ function formatPeriod(period: string): string {
 			"November",
 			"December",
 		];
-		const month = monthNames[date.getMonth()];
-		const year = date.getFullYear();
-		return `${month} ${year}`;
+		return `${monthNames[month - 1]} ${year}`;
 	};
 
 	return `${formatDate(startDate)} - ${formatDate(endDate)}`;

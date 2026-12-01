@@ -26,6 +26,7 @@ export interface SanityProject extends SanityDocument {
 	description: string | PortableTextBlock[];
 	fullDescription?: PortableTextBlock[];
 	publishedYear?: string;
+	publishedAt?: string;
 	cardImage?: SanityImageSource;
 	image?: SanityImageSource;
 	url?: string;
@@ -116,7 +117,7 @@ export function transformSanityProjects(
 		return {
 			title: item.title ?? "Untitled Project",
 			description: descriptionText,
-			year: item.publishedYear ?? new Date().getFullYear().toString(),
+			year: item.publishedYear ?? item.publishedAt?.slice(0, 4) ?? "",
 			image: item.image ? urlForImage(item.image).url() : undefined,
 			cardImage: item.cardImage ? urlForImage(item.cardImage).url() : undefined,
 			url: item.url,
