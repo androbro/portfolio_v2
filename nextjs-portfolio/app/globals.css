@@ -41,11 +41,28 @@
 	color: #800080;
 }
 
+/* Lenis smooth scroll base styles (from lenis/dist/lenis.css). Do not add
+   scroll-behavior: smooth, it conflicts with Lenis. */
+html.lenis,
+html.lenis body {
+	height: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+	overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+	overflow: clip;
+}
+
+.lenis.lenis-smooth iframe {
+	pointer-events: none;
+}
+
 html {
 	background: var(--background); /* Keep the background color here */
 	min-height: 100%;
-	/* Optional: Ensure smooth scrolling behavior if needed */
-	scroll-behavior: smooth;
 	overflow-x: hidden; /* Prevent horizontal scrolling */
 }
 

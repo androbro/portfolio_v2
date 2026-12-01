@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { SectionTitle } from "../common/SectionTitle";
 import { CategorySection } from "./components/CategorySection";
 import { useTechStackToggle } from "./hooks/useTechStackToggle";
@@ -19,8 +19,6 @@ interface TechStackClientProps {
 
 export function TechStackClient({ techStackData, allCategories }: TechStackClientProps) {
 	const sectionRef = useRef<HTMLDivElement>(null);
-	const buttonRef = useRef<HTMLButtonElement>(null);
-	const [showExitAnimation, setShowExitAnimation] = useState(false);
 
 	const { showAll, handleShowToggle, getVisibleCategories } = useTechStackToggle({
 		sectionElement: null, // Removed sectionElement since we don't use scroll behavior
@@ -41,30 +39,23 @@ export function TechStackClient({ techStackData, allCategories }: TechStackClien
 		([category]) => !DEFAULT_VISIBLE_CATEGORIES.includes(category),
 	);
 
-	// Handle toggle with sequenced animations
-	const handleSequencedToggle = () => {
+	// When collapsing, the content above the button shrinks. If the section top is above the
+	// viewport, scroll back to it so the page doesn't jump to whatever comes after the section.
+	const handleToggle = () => {
 		if (showAll) {
-			// When hiding, set exit animation flag before toggle
-			setShowExitAnimation(true);
-			setTimeout(() => {
-				handleShowToggle();
-				// Reset exit animation flag after a delay
-				setTimeout(() => {
-					setShowExitAnimation(false);
-				}, 600);
-			}, 50);
-		} else {
-			// When showing more, just toggle directly
-			handleShowToggle();
+			const section = sectionRef.current;
+			if (section && section.getBoundingClientRect().top < 0) {
+				section.scrollIntoView({ behavior: "smooth", block: "start" });
+			}
 		}
+		handleShowToggle();
 	};
 
 	// Create show more/less button component
 	const showMoreButton = (
 		<motion.button
 			type="button"
-			ref={buttonRef}
-			onClick={handleSequencedToggle}
+			onClick={handleToggle}
 			className="self-center px-8 py-3 bg-accent text-black font-light hover:bg-white/90 transition-colors z-10 mt-10"
 			initial={{ opacity: 0, scale: 0.9 }}
 			animate={{
@@ -99,17 +90,11 @@ export function TechStackClient({ techStackData, allCategories }: TechStackClien
 				<div className="flex flex-col overflow-hidden">
 					{/* Default categories always visible */}
 					{defaultCategories.map(([category, techs]) => (
-						<CategorySection
-							key={category}
-							category={category}
-							techs={techs}
-							isAnimated={false}
-							exitAnimation={showExitAnimation && !DEFAULT_VISIBLE_CATEGORIES.includes(category)}
-						/>
+						<CategorySection key={category} category={category} techs={techs} isAnimated={false} />
 					))}
 
 					{/* Expanded categories with animations */}
-					<AnimatePresence mode="wait">
+					<AnimatePresence>
 						{expandedCategories.map(([category, techs]) => (
 							<motion.div
 								key={category}

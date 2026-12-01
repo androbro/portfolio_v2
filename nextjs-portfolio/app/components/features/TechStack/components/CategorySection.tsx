@@ -24,15 +24,9 @@ interface CategorySectionProps {
 	category: string;
 	techs: Tech[];
 	isAnimated?: boolean;
-	exitAnimation?: boolean;
 }
 
-export function CategorySection({
-	category,
-	techs,
-	isAnimated = false,
-	exitAnimation = false,
-}: CategorySectionProps) {
+export function CategorySection({ category, techs, isAnimated = false }: CategorySectionProps) {
 	const containerRef = useRef<HTMLDivElement>(null);
 
 	// Set up scroll animation if this is a default (non-animated) category

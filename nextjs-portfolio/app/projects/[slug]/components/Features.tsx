@@ -6,7 +6,7 @@ export function Features({ features }: { features: ProjectItem["features"] }) {
 	if (!features || features.length === 0) return null;
 
 	return (
-		<section className="mt-12">
+		<div className="mt-12">
 			<SectionTitle title="Key Features" />
 			<ul className="space-y-2 list-disc pl-5">
 				{features.map((feature, index) => (
@@ -22,6 +22,6 @@ export function Features({ features }: { features: ProjectItem["features"] }) {
 					</motion.li>
 				))}
 			</ul>
-		</section>
+		</div>
 	);
 }

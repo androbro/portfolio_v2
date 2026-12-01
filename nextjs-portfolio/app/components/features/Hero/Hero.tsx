@@ -5,6 +5,40 @@ import { HeroClient } from "./HeroClient";
 
 const options = { next: { revalidate: 30 } };
 
+const YEAR_MS = 1000 * 60 * 60 * 24 * 365.25;
+
+// Word-boundary matches, so "ui" doesn't match "build" and "api" doesn't match "rapid"
+const FRONTEND_ROLE = /\b(front[- ]?end|ui|react)\b/i;
+const BACKEND_ROLE = /\b(back[- ]?end|server|api)\b/i;
+const GENERIC_ROLE = /\b(developer|engineer|full[- ]?stack)\b/i;
+
+type Job = { role: string; start: number; end: number };
+
+/** Total time covered by the jobs, counting overlapping periods once. */
+function mergedDuration(jobs: Job[]): number {
+	const sorted = [...jobs].sort((a, b) => a.start - b.start);
+	let total = 0;
+	let currentStart = -1;
+	let currentEnd = -1;
+	for (const job of sorted) {
+		if (job.start > currentEnd) {
+			if (currentEnd > currentStart) total += currentEnd - currentStart;
+			currentStart = job.start;
+			currentEnd = job.end;
+		} else {
+			currentEnd = Math.max(currentEnd, job.end);
+		}
+	}
+	if (currentEnd > currentStart) total += currentEnd - currentStart;
+	return total;
+}
+
+/** Round to whole months first, so the result never reads "1 year and 12 months". */
+function toYearsAndMonths(durationMs: number) {
+	const totalMonths = Math.round((durationMs / YEAR_MS) * 12);
+	return { years: Math.floor(totalMonths / 12), months: totalMonths % 12 };
+}
+
 export async function Hero() {
 	// Fetch project data from Sanity
 	const projectItems = await client.fetch<SanityDocument[]>(
@@ -24,107 +58,39 @@ export async function Hero() {
 	);
 
 	// Calculate years of experience
-	let totalYearsExperience = 0;
-	let frontendYears = 0;
-	let backendYears = 0;
+	const now = Date.now();
+	const jobs = experienceItems
+		.filter((exp) => exp.startDate)
+		.map((exp) => ({
+			role: String(exp.role ?? ""),
+			start: new Date(exp.startDate).getTime(),
+			end: exp.endDate ? new Date(exp.endDate).getTime() : now,
+		}));
 
-	if (experienceItems.length > 0) {
-		// Find the earliest start date
-		const dates = experienceItems.map((exp) => {
-			const startDate = new Date(exp.startDate);
+	// Total: from the first job until now
+	const earliestStart = jobs.length > 0 ? Math.min(...jobs.map((job) => job.start)) : now;
+	const totalYearsExperience = Math.floor((now - earliestStart) / YEAR_MS);
 
-			// Determine role type based on job role name
-			const role = exp.role || "";
-			const isFrontend =
-				role.toLowerCase().includes("frontend") ||
-				role.toLowerCase().includes("front-end") ||
-				role.toLowerCase().includes("front end") ||
-				role.toLowerCase().includes("ui") ||
-				role.toLowerCase().includes("react");
-
-			const isBackend =
-				role.toLowerCase().includes("backend") ||
-				role.toLowerCase().includes("back-end") ||
-				role.toLowerCase().includes("back end") ||
-				role.toLowerCase().includes("server") ||
-				role.toLowerCase().includes("api");
-
-			return {
-				date: startDate,
-				isFrontend,
-				isBackend,
-			};
-		});
-
-		// Sort dates in ascending order (oldest first)
-		dates.sort((a, b) => a.date.getTime() - b.date.getTime());
-
-		if (dates.length > 0) {
-			const earliestDate = dates[0].date;
-			const currentDate = new Date();
-
-			// Calculate years difference (approximate)
-			totalYearsExperience = Math.floor(
-				(currentDate.getTime() - earliestDate.getTime()) / (1000 * 60 * 60 * 24 * 365),
-			);
-
-			// Calculate frontend/backend years based on job role
-			for (const exp of experienceItems) {
-				const startDate = new Date(exp.startDate);
-				const endDate = exp.endDate ? new Date(exp.endDate) : new Date();
-				const yearsInJob = (endDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24 * 365);
-
-				// Check if job role indicates frontend/backend work
-				const role = exp.role || "";
-				const isFrontend =
-					role.toLowerCase().includes("frontend") ||
-					role.toLowerCase().includes("front-end") ||
-					role.toLowerCase().includes("front end") ||
-					role.toLowerCase().includes("ui") ||
-					role.toLowerCase().includes("react");
-
-				const isBackend =
-					role.toLowerCase().includes("backend") ||
-					role.toLowerCase().includes("back-end") ||
-					role.toLowerCase().includes("back end") ||
-					role.toLowerCase().includes("server") ||
-					role.toLowerCase().includes("api");
-
-				if (isFrontend) frontendYears += yearsInJob;
-				if (isBackend) backendYears += yearsInJob;
-
-				// If role is "Full Stack" or something generic, split between both
-				if (
-					!isFrontend &&
-					!isBackend &&
-					(role.toLowerCase().includes("developer") ||
-						role.toLowerCase().includes("engineer") ||
-						role.toLowerCase().includes("full stack") ||
-						role.toLowerCase().includes("fullstack"))
-				) {
-					frontendYears += yearsInJob * 0.5;
-					backendYears += yearsInJob * 0.5;
-				}
-			}
-		}
-	}
-
-	// Convert decimal years to years and months
-	const frontendYearsInt = Math.floor(frontendYears);
-	const frontendMonths = Math.round((frontendYears - frontendYearsInt) * 12);
-
-	const backendYearsInt = Math.floor(backendYears);
-	const backendMonths = Math.round((backendYears - backendYearsInt) * 12);
+	// Per area: merge overlapping jobs so parallel roles aren't counted twice.
+	// Generic roles (developer, engineer, full stack) count for both areas.
+	const isGeneric = (role: string) =>
+		!FRONTEND_ROLE.test(role) && !BACKEND_ROLE.test(role) && GENERIC_ROLE.test(role);
+	const frontend = toYearsAndMonths(
+		mergedDuration(jobs.filter((job) => FRONTEND_ROLE.test(job.role) || isGeneric(job.role))),
+	);
+	const backend = toYearsAndMonths(
+		mergedDuration(jobs.filter((job) => BACKEND_ROLE.test(job.role) || isGeneric(job.role))),
+	);
 
 	// Return the client component with the fetched data
 	return (
 		<HeroClient
 			projectsCount={projectsCount}
 			yearsExperience={totalYearsExperience}
-			frontendYears={Math.max(1, frontendYearsInt)}
-			backendYears={backendYearsInt}
-			frontendMonths={frontendMonths}
-			backendMonths={backendMonths}
+			frontendYears={frontend.years}
+			backendYears={backend.years}
+			frontendMonths={frontend.months}
+			backendMonths={backend.months}
 		/>
 	);
 }

@@ -8,18 +8,18 @@ export function ProjectHeader({ project }: { project: ProjectItem }) {
 			{/* title */}
 			<motion.h1
 				className="text-4xl md:text-5xl font-light mb-4"
-				initial={{ opacity: 0, y: 50 }}
+				initial={{ opacity: 0, y: 20 }}
 				animate={{ opacity: 1, y: 0 }}
-				transition={{ duration: 1 }}
+				transition={{ duration: 0.5 }}
 			>
 				{project.title}
 			</motion.h1>
 
 			{/* duration and project links */}
 			<motion.div
-				initial={{ opacity: 0, y: 50 }}
+				initial={{ opacity: 0, y: 20 }}
 				animate={{ opacity: 1, y: 0 }}
-				transition={{ duration: 1, delay: 0.5 }}
+				transition={{ duration: 0.5, delay: 0.1 }}
 				className="flex flex-wrap items-center gap-4 text-white/60 mb-6"
 			>
 				<span>{project.year}</span>
@@ -61,9 +61,9 @@ export function ProjectHeader({ project }: { project: ProjectItem }) {
 			{project.image && (
 				<motion.div
 					className="relative w-full h-[400px] mb-4 rounded-lg overflow-hidden"
-					initial={{ opacity: 0, y: 50 }}
+					initial={{ opacity: 0, y: 20 }}
 					animate={{ opacity: 1, y: 0 }}
-					transition={{ duration: 1, delay: 0.8 }}
+					transition={{ duration: 0.5, delay: 0.2 }}
 				>
 					<Image
 						src={project.image}
@@ -79,9 +79,9 @@ export function ProjectHeader({ project }: { project: ProjectItem }) {
 			{project.tags && project.tags.length > 0 && (
 				<motion.div
 					className="flex flex-wrap gap-2"
-					initial={{ opacity: 0, y: 50 }}
+					initial={{ opacity: 0, y: 20 }}
 					animate={{ opacity: 1, y: 0 }}
-					transition={{ duration: 1, delay: 1.1 }}
+					transition={{ duration: 0.5, delay: 0.3 }}
 				>
 					{project.tags.map((tag) => (
 						<span key={tag} className="px-2 py-1 text-xs bg-white/10 rounded-md">

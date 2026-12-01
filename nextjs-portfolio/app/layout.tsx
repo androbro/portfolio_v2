@@ -6,7 +6,6 @@ import { PostHogProvider } from "./components/PostHogProvider";
 import { BackgroundStars } from "./components/ui/BackgroundStars";
 import { Cursor } from "./components/ui/Cursor";
 import { CursorContextProvider } from "./components/ui/Cursor/CursorContext";
-import { LoadingScreen } from "./components/ui/LoadingScreen";
 import { RetroOverlay } from "./components/ui/RetroOverlay";
 import { SmoothScroller } from "./components/ui/SmoothScroller";
 import { ThemeProvider } from "./components/ui/ThemeContext";
@@ -44,7 +43,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
 						</SmoothScroller>
 						<ThemeToggle />
 						<RetroOverlay />
-						<LoadingScreen />
 					</ThemeProvider>
 				</PostHogProvider>
 			</body>

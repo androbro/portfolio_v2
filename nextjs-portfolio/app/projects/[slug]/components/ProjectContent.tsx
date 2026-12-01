@@ -2,6 +2,7 @@ import type { ProjectItem } from "@/app/sanity/lib/transforms";
 import { PortableText, type PortableTextComponents } from "@portabletext/react";
 import { motion } from "motion/react";
 import { Challenges } from "./Challenges";
+import { Features } from "./Features";
 import { ScreenshotGallery } from "./ScreenshotGallery";
 
 // Custom components for PortableText rendering
@@ -41,9 +42,9 @@ export function ProjectContent({ project }: { project: ProjectItem }) {
 	return (
 		<motion.div
 			className="max-w-none"
-			initial={{ opacity: 0, y: 150 }}
+			initial={{ opacity: 0, y: 20 }}
 			animate={{ opacity: 1, y: 0 }}
-			transition={{ duration: 1, delay: 1.1 }}
+			transition={{ duration: 0.5, delay: 0.3 }}
 		>
 			{typeof project.fullDescription === "string" ? (
 				<p className="text-lg text-white/80">{project.fullDescription}</p>
@@ -52,6 +53,7 @@ export function ProjectContent({ project }: { project: ProjectItem }) {
 					<PortableText value={project.fullDescription} components={portableTextComponents} />
 				</div>
 			)}
+			<Features features={project.features} />
 			<Challenges challenges={project.challenges} />
 			<ScreenshotGallery screenshots={project.projectScreenshots} />
 		</motion.div>
