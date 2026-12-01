@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { useTheme } from "../../ui/ThemeContext";
 
 export function Navbar() {
 	const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -15,6 +16,7 @@ export function Navbar() {
 	};
 
 	const closeMenu = () => setMobileMenuOpen(false);
+	const { theme, toggleTheme } = useTheme();
 
 	// Close on Escape and on clicks outside the menu (the toggle button handles itself)
 	useEffect(() => {
@@ -217,6 +219,21 @@ export function Navbar() {
 									Projects
 								</Link>
 							</div>
+						</div>
+
+						{/* Theme toggle: on mobile it lives here instead of the fixed button (ThemeToggle) */}
+						<div className="flex flex-col gap-4 mt-8 md:hidden">
+							<span className="text-white/60 text-sm uppercase tracking-wider">Theme</span>
+							<button
+								type="button"
+								onClick={() => {
+									toggleTheme();
+									closeMenu();
+								}}
+								className="self-start px-3 py-1.5 text-sm bg-accent text-background font-bold uppercase tracking-wider"
+							>
+								{theme === "modern" ? "Retro Mode" : "Modern Mode"}
+							</button>
 						</div>
 
 						{/* Contact Info */}
