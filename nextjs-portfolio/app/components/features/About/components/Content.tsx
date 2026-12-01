@@ -1,24 +1,13 @@
-import { type MotionValue, motion, useTransform } from "motion/react";
+"use client";
+
+import { motion } from "motion/react";
+import { fadeInUp } from "../../../ui/fadeIn";
 import { Bio } from "./Bio";
 
-interface ContentProps {
-	scrollYProgress: MotionValue<number>;
-}
-
-export function Content({ scrollYProgress }: ContentProps) {
-	// Create scroll-linked animations with useTransform
-	const textOpacity = useTransform(scrollYProgress, [0.05, 0.15, 0.3], [0, 0.5, 1]);
-	const textY = useTransform(scrollYProgress, [0.05, 0.15, 0.3], [50, 25, 0]);
-
+export function Content() {
 	return (
 		<div className="grid grid-cols-1 gap-8 text-lg text-white/80">
-			<motion.p
-				className="pb-3 border-b text-white/60"
-				style={{
-					opacity: textOpacity,
-					y: textY,
-				}}
-			>
+			<motion.p className="pb-3 border-b text-white/60" {...fadeInUp()}>
 				This is me
 			</motion.p>
 
@@ -26,16 +15,13 @@ export function Content({ scrollYProgress }: ContentProps) {
 				<div className="md:w-1/3">
 					<motion.h4
 						className="text-5xl md:text-2xl font-normal md:font-light mb-4"
-						style={{
-							opacity: textOpacity,
-							y: textY,
-						}}
+						{...fadeInUp(0.1)}
 					>
 						Hi, I'm Koen.
 					</motion.h4>
 				</div>
 
-				<Bio scrollYProgress={scrollYProgress} />
+				<Bio />
 			</div>
 		</div>
 	);

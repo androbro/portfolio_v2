@@ -1,9 +1,9 @@
 "use client";
 
 import type { ExperienceItem } from "@/app/content/types";
-import { type MotionValue, motion, useScroll, useTransform } from "motion/react";
-import { useRef } from "react";
+import { motion } from "motion/react";
 import { Markdown } from "../../ui/Markdown";
+import { fadeInUp } from "../../ui/fadeIn";
 import { SectionTitle } from "../common/SectionTitle";
 
 interface ExperienceClientProps {
@@ -32,35 +32,9 @@ function formatMonth(date: string): string {
 	return `${MONTH_NAMES[month - 1]} ${year}`;
 }
 
-// One component per entry, so the hooks below aren't called inside a loop
-function ExperienceRow({
-	exp,
-	index,
-	scrollYProgress,
-}: {
-	exp: ExperienceItem;
-	index: number;
-	scrollYProgress: MotionValue<number>;
-}) {
-	const itemOpacity = useTransform(
-		scrollYProgress,
-		[0.1 + index * 0.05, 0.2 + index * 0.05, 1],
-		[0, 1, 1],
-	);
-	const itemY = useTransform(
-		scrollYProgress,
-		[0.1 + index * 0.05, 0.2 + index * 0.05, 1],
-		[50, 0, 0],
-	);
-
+function ExperienceRow({ exp }: { exp: ExperienceItem }) {
 	return (
-		<motion.div
-			className="group border-b border-white/10 pb-12 last:border-0"
-			style={{
-				opacity: itemOpacity,
-				y: itemY,
-			}}
-		>
+		<motion.div className="group border-b border-white/10 pb-12 last:border-0" {...fadeInUp()}>
 			<div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-2">
 				<h3 className="text-4xl md:text-5xl font-light group-hover:text-accent transition-colors">
 					{exp.role}
@@ -78,26 +52,14 @@ function ExperienceRow({
 }
 
 export function ExperienceClient({ experiences }: ExperienceClientProps) {
-	const sectionRef = useRef<HTMLDivElement>(null);
-
-	const { scrollYProgress } = useScroll({
-		target: sectionRef,
-		offset: ["start end", "end start"],
-	});
-
 	return (
-		<div id="experience" ref={sectionRef} className="flex items-center justify-center py-20">
+		<div id="experience" className="flex items-center justify-center py-20">
 			<div className="content-container md:w-4xl lg:w-6xl xl:w-7xl">
 				<div className="relative">
 					<SectionTitle title="Work Experience" />
 					<div className="space-y-12">
-						{experiences.map((exp, index) => (
-							<ExperienceRow
-								key={`${exp.company}-${exp.startDate}`}
-								exp={exp}
-								index={index}
-								scrollYProgress={scrollYProgress}
-							/>
+						{experiences.map((exp) => (
+							<ExperienceRow key={`${exp.company}-${exp.startDate}`} exp={exp} />
 						))}
 					</div>
 				</div>

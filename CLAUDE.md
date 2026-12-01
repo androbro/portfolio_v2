@@ -38,5 +38,6 @@ There is no automated test suite. Run in `nextjs-portfolio/`:
 ## Animations
 
 - Only use `motion` (import from `motion/react`), never `framer-motion`. No other animation libraries (GSAP was removed).
-- `useScroll({ target })` needs the ref attached to a rendered element, otherwise the animated elements stay invisible.
+- Entrance animations: spread `fadeInUp(delay)` from `app/components/ui/fadeIn.ts` on a motion element (one-time fade-in on scroll). Do not use scroll-linked opacity (`useScroll` + `useTransform`): it leaves content half-faded on screen.
+- No `layout` animations on grids. Project cards are plain links with CSS-only hover effects, so the grid never resizes.
 - Give transitions literal types (`as const`) and type variant objects with motion's `Variants` / `TargetAndTransition`. Plain `string` types break the build.

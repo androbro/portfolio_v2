@@ -1,7 +1,7 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "motion/react";
-import { useRef } from "react";
+import { motion } from "motion/react";
+import { fadeInUp } from "../../../ui/fadeIn";
 import { TechIcon } from "./TechIcon";
 
 export type Tech = {
@@ -16,27 +16,12 @@ interface CategorySectionProps {
 }
 
 export function CategorySection({ category, techs, isAnimated = false }: CategorySectionProps) {
-	const containerRef = useRef<HTMLDivElement>(null);
-
-	// Set up scroll animation if this is a default (non-animated) category
-	const { scrollYProgress } = useScroll({
-		target: containerRef,
-		offset: ["start end", "end start"],
-	});
-
-	// Calculate transforms for scroll-based animations
-	const opacity = useTransform(scrollYProgress, [0.1, 0.3, 0.5], [0, 0.5, 1]);
-
-	const y = useTransform(scrollYProgress, [0.1, 0.3, 0.5], [40, 20, 0]);
-
 	// Return the category section with proper animations
 	return (
 		<motion.div
-			ref={containerRef}
 			className="mb-20"
-			// For non-animated (default) categories, use scroll-based animations
-			// For animated (expanded) categories, the parent handles the animation
-			style={!isAnimated ? { opacity, y } : undefined}
+			// Default categories fade in on scroll; expanded ones are animated by the parent
+			{...(isAnimated ? {} : fadeInUp())}
 		>
 			<div className="flex flex-col md:flex-row">
 				{/* Category heading */}

@@ -36,7 +36,8 @@ export function RetroOverlay() {
 			{/* Marquee Top */}
 			<div className="absolute top-0 left-0 w-full bg-blue-800 border-b-4 border-white p-2 pointer-events-auto">
 				<div className="animate-marquee whitespace-nowrap font-bold text-xl">
-					WELCOME TO MY HOMEPAGE *** UNDER CONSTRUCTION *** BEST VIEWED IN NETSCAPE NAVIGATOR 4.0 *** SIGN MY GUESTBOOK ***
+					WELCOME TO MY HOMEPAGE *** UNDER CONSTRUCTION *** BEST VIEWED IN NETSCAPE NAVIGATOR 4.0
+					*** SIGN MY GUESTBOOK ***
 				</div>
 			</div>
 
@@ -87,9 +88,24 @@ export function RetroOverlay() {
 						<p className="text-center mb-2">*** MEMBER OF ***</p>
 						<p className="text-center font-bold text-lg animate-pulse">THE COOL CODERS WEBRING</p>
 						<div className="flex justify-between mt-2 text-xs gap-4">
-							<span onClick={() => handleWebringClick("PREVIOUS")} className="cursor-pointer hover:text-white hover:underline">[PREV]</span>
-							<span onClick={() => handleWebringClick("RANDOM")} className="cursor-pointer hover:text-white hover:underline">[RANDOM]</span>
-							<span onClick={() => handleWebringClick("NEXT")} className="cursor-pointer hover:text-white hover:underline">[NEXT]</span>
+							<span
+								onClick={() => handleWebringClick("PREVIOUS")}
+								className="cursor-pointer hover:text-white hover:underline"
+							>
+								[PREV]
+							</span>
+							<span
+								onClick={() => handleWebringClick("RANDOM")}
+								className="cursor-pointer hover:text-white hover:underline"
+							>
+								[RANDOM]
+							</span>
+							<span
+								onClick={() => handleWebringClick("NEXT")}
+								className="cursor-pointer hover:text-white hover:underline"
+							>
+								[NEXT]
+							</span>
 						</div>
 					</div>
 				</motion.div>
@@ -112,7 +128,9 @@ export function RetroOverlay() {
 					</div>
 					<div onClick={handleIEClick} className="cursor-pointer p-1">
 						<div className="flex items-center gap-2 border border-gray-600 p-1 bg-white">
-							<div className="w-8 h-8 bg-blue-500 flex items-center justify-center text-white font-bold rounded-full">e</div>
+							<div className="w-8 h-8 bg-blue-500 flex items-center justify-center text-white font-bold rounded-full">
+								e
+							</div>
 							<div>
 								<p className="font-bold">Microsoft</p>
 								<p>Internet Explorer</p>

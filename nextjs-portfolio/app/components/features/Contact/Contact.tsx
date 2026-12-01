@@ -2,19 +2,14 @@
 
 import { motion } from "motion/react";
 import { DownloadResumeButton } from "../../ui/DownloadResumeButton";
+import { fadeInUp } from "../../ui/fadeIn";
 import { SectionTitle } from "../common/SectionTitle";
 export function Contact() {
 	return (
 		<div id="contact" className="flex items-center justify-center py-20">
 			<div className="content-container md:w-4xl lg:w-6xl xl:w-7xl">
 				<SectionTitle title="Get In Touch" />
-				<motion.div
-					className="mb-12"
-					initial={{ y: 30, opacity: 0 }}
-					whileInView={{ y: 0, opacity: 1 }}
-					transition={{ duration: 0.8 }}
-					viewport={{ once: false }}
-				>
+				<motion.div className="mb-12" {...fadeInUp()}>
 					<h3 className="text-4xl md:text-5xl font-light mb-4">
 						Interested in working together?
 						<br />
@@ -31,10 +26,7 @@ export function Contact() {
 					<motion.a
 						href="mailto:devulderk@gmail.com"
 						className="inline-block bg-accent text-black px-8 py-3 font-light"
-						initial={{ y: 30, opacity: 0 }}
-						whileInView={{ y: 0, opacity: 1 }}
-						transition={{ duration: 0.8, delay: 0.2 }}
-						viewport={{ once: false }}
+						{...fadeInUp(0.2)}
 						whileHover={{
 							backgroundColor: "rgba(220, 220, 220, 1)",
 							scale: 1.05,
@@ -42,12 +34,7 @@ export function Contact() {
 					>
 						devulderk@gmail.com
 					</motion.a>
-					<motion.div
-						initial={{ y: 30, opacity: 0 }}
-						whileInView={{ y: 0, opacity: 1 }}
-						transition={{ duration: 0.8, delay: 0.3 }}
-						viewport={{ once: false }}
-					>
+					<motion.div {...fadeInUp(0.3)}>
 						<DownloadResumeButton variant="secondary" />
 					</motion.div>
 				</div>

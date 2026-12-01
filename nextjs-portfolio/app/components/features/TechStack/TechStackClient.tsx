@@ -55,19 +55,7 @@ export function TechStackClient({ techStackData }: TechStackClientProps) {
 			onClick={handleToggle}
 			className="self-center px-8 py-3 bg-accent text-black font-light hover:bg-white/90 transition-colors z-10 mt-10"
 			initial={{ opacity: 0, scale: 0.9 }}
-			animate={{
-				opacity: 1,
-				scale: 1,
-				y: [0, -5, 0],
-				transition: {
-					y: {
-						repeat: Number.POSITIVE_INFINITY,
-						repeatType: "reverse",
-						duration: 1.5,
-						ease: "easeInOut",
-					},
-				},
-			}}
+			animate={{ opacity: 1, scale: 1 }}
 			whileHover={{ scale: 1.05 }}
 			whileTap={{ scale: 0.95 }}
 		>
