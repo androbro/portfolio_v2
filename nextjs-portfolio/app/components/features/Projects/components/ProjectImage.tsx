@@ -1,6 +1,6 @@
 "use client";
 
-import type { ProjectItem } from "@/app/sanity/lib/transforms";
+import type { ProjectItem } from "@/app/content/types";
 import { motion } from "motion/react";
 import Image from "next/image";
 

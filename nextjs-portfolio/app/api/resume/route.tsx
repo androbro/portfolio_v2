@@ -1,11 +1,8 @@
 import { createHash } from "node:crypto";
 import { ResumeTemplate } from "@/app/components/pdf/ResumeTemplate";
-import { client } from "@/app/sanity/client";
-import {
-	allExperienceQuery,
-	allProjectsQueryDetailed,
-	allTechStackQuery,
-} from "@/app/sanity/lib/queries";
+import { experience } from "@/app/content/experience";
+import { projects } from "@/app/content/projects";
+import { techStack } from "@/app/content/techStack";
 import Anthropic from "@anthropic-ai/sdk";
 import { renderToBuffer } from "@react-pdf/renderer";
 import { unstable_cache } from "next/cache";
@@ -13,8 +10,6 @@ import { NextResponse } from "next/server";
 
 // Increase serverless function timeout to 60 seconds for translation
 export const maxDuration = 60;
-
-const options = { next: { revalidate: 30 } };
 
 // Bump when the prompt or model changes, so cached translations are redone
 const TRANSLATION_VERSION = "1";
@@ -72,13 +67,16 @@ Here's the resume content to translate:\n\n${contentToTranslate}`,
 		],
 	});
 
-	console.log('Translation completed successfully');
+	console.log("Translation completed successfully");
 
 	// Extract text and strip markdown code blocks if present
 	let responseText = message.content[0].type === "text" ? message.content[0].text : "{}";
 
 	// Remove markdown code blocks (```json ... ``` or ``` ... ```)
-	responseText = responseText.replace(/```json\s*/g, '').replace(/```\s*/g, '').trim();
+	responseText = responseText
+		.replace(/```json\s*/g, "")
+		.replace(/```\s*/g, "")
+		.trim();
 
 	return JSON.parse(responseText) as DutchTranslation;
 }
@@ -144,7 +142,9 @@ Momenteel verdiep ik me verder in React en TypeScript om te groeien naar full-st
 		};
 	} catch (error) {
 		console.error("Translation error:", error);
-		throw new Error(`Translation failed: ${error instanceof Error ? error.message : "Unknown error"}`);
+		throw new Error(
+			`Translation failed: ${error instanceof Error ? error.message : "Unknown error"}`,
+		);
 	}
 }
 
@@ -152,24 +152,10 @@ export async function GET(request: Request) {
 	const { searchParams } = new URL(request.url);
 	const lang = searchParams.get("lang") || "english";
 	try {
-		// Fetch all data from Sanity CMS
-		const [workExperiences, projects, techStacks] = await Promise.all([
-			client.fetch<any[]>(allExperienceQuery, {}, options),
-			client.fetch<any[]>(allProjectsQueryDetailed, {}, options),
-			client.fetch<any[]>(allTechStackQuery, {}, options),
-		]);
-
-		// Sort work experiences by start date (most recent first)
-		const sortedExperiences = workExperiences.sort((a: any, b: any) => {
-			return new Date(b.startDate).getTime() - new Date(a.startDate).getTime();
-		});
-
-		// Sort projects by published date (most recent first)
-		const sortedProjects = projects
-			.filter((p: any) => p.publishedAt)
-			.sort((a: any, b: any) => {
-				return new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime();
-			});
+		// Content from app/content (already sorted: most recent first)
+		const sortedExperiences = experience;
+		const sortedProjects = projects;
+		const techStacks = techStack;
 
 		// Fetch profile image and convert to base64
 		let profileImageBase64 = "";
@@ -251,14 +237,14 @@ I actively leverage AI tools daily to optimize workflow and increase productivit
 
 		// Translate to Dutch if requested
 		if (lang === "dutch") {
-			console.log('Dutch translation requested, starting translation...');
+			console.log("Dutch translation requested, starting translation...");
 			resumeData = await translateToDutch(resumeData);
-			console.log('Translation completed, generating PDF...');
+			console.log("Translation completed, generating PDF...");
 		}
 
 		// Generate PDF
 		const pdfBuffer = await renderToBuffer(<ResumeTemplate data={resumeData} />);
-		console.log('PDF generated successfully');
+		console.log("PDF generated successfully");
 
 		// Return PDF as downloadable file
 		return new NextResponse(pdfBuffer, {
@@ -271,10 +257,13 @@ I actively leverage AI tools daily to optimize workflow and increase productivit
 		});
 	} catch (error) {
 		console.error("Error generating PDF:", error);
-		const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-		return NextResponse.json({
-			error: "Failed to generate resume PDF",
-			details: errorMessage
-		}, { status: 500 });
+		const errorMessage = error instanceof Error ? error.message : "Unknown error";
+		return NextResponse.json(
+			{
+				error: "Failed to generate resume PDF",
+				details: errorMessage,
+			},
+			{ status: 500 },
+		);
 	}
 }

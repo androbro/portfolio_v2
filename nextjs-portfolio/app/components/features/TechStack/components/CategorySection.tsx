@@ -1,23 +1,12 @@
 "use client";
 
-import imageUrlBuilder from "@sanity/image-url";
-import type { SanityImageSource } from "@sanity/image-url/lib/types/types";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
-import { client } from "../../../../sanity/client";
 import { TechIcon } from "./TechIcon";
 
 export type Tech = {
 	name: string;
-	icon?: SanityImageSource;
-	iconUrl?: string;
-};
-
-// Set up Sanity image builder
-const { projectId = "", dataset = "" } = client.config();
-const urlFor = (source: SanityImageSource): string | null | undefined => {
-	if (!source) return null;
-	return imageUrlBuilder({ projectId, dataset }).image(source).url();
+	iconUrl: string;
 };
 
 interface CategorySectionProps {
@@ -88,7 +77,7 @@ export function CategorySection({ category, techs, isAnimated = false }: Categor
 										transition: { duration: 0.2 },
 									}}
 								>
-									<TechIcon tech={tech} urlFor={urlFor} />
+									<TechIcon tech={tech} />
 									<span className="text-lg font-medium">{tech.name}</span>
 								</motion.div>
 							);

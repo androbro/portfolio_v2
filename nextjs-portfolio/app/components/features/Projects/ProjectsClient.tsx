@@ -1,6 +1,6 @@
 "use client";
 
-import type { ProjectItem } from "@/app/sanity/lib/transforms";
+import type { ProjectItem } from "@/app/content/types";
 import { motion, useScroll } from "motion/react";
 import { useRef, useState } from "react";
 import { SectionTitle } from "../common/SectionTitle";

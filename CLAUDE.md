@@ -1,9 +1,14 @@
 # Project rules
 
-Portfolio site: Next.js 15 app in `nextjs-portfolio/`, content from Sanity (studio in `studio-portfolio/`, project `axkik9qd`, dataset `production`).
+Portfolio site: Next.js 15 app in `nextjs-portfolio/`. There is no CMS: all content is hardcoded in the repo.
 
-- The site reads Sanity with `@sanity/client` (queries use `defineQuery` from `groq`). Do not add `next-sanity` or `sanity` to the site: they pull the whole CMS into it.
-- The studio runs Sanity 6 in the repo, but the hosted studio is not redeployed (content is rarely edited, and the website does not depend on it). Only mention `npm run deploy:sanity` when a schema change needs to reach the hosted studio.
+## Content
+
+- Edit content in `nextjs-portfolio/app/content/`: `projects.ts` (newest first), `experience.ts` (most recent first, `endDate: null` = current job) and `techStack.ts`. Types are in `types.ts`.
+- Long text fields (`fullDescription`, experience `description`) are Markdown, rendered by `app/components/ui/Markdown.tsx`.
+- Images live in `public/images/projects/` and tech icons in `public/icons/tech/`; reference them as `/images/projects/<file>`.
+- The resume PDF (`app/api/resume/route.tsx`) reads the same content files.
+- Sanity was removed. Do not add a CMS back unless asked.
 
 ## SEO
 

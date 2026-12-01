@@ -1,3 +1,3 @@
-export type { ProjectItem } from "@/app/sanity/lib/transforms";
+export type { ProjectItem } from "@/app/content/types";
 export { Projects } from "./Projects";
 export { ProjectsClient } from "./ProjectsClient";

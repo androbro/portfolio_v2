@@ -1,18 +1,13 @@
-import { client } from "@/app/sanity/client";
-import { allTechStackQuery } from "@/app/sanity/lib/queries";
-import { type SanityTechStackItem, transformSanityTechStack } from "@/app/sanity/lib/transforms";
-import { TechStackClient } from "./TechStackClient";
+import { techStack } from "@/app/content/techStack";
+import { TechStackClient, type TechStackDataType } from "./TechStackClient";
 
-// Query and options for Sanity
-const options = { next: { revalidate: 30 } };
+// Group the tech stack by category: { frontend: [...], backend: [...] }
+const techStackByCategory = techStack.reduce<TechStackDataType>((groups, tech) => {
+	groups[tech.category] ??= [];
+	groups[tech.category].push({ name: tech.name, iconUrl: tech.icon ?? "" });
+	return groups;
+}, {});
 
-export async function TechStack() {
-	// Fetch data from Sanity
-	const techStackItems = await client.fetch<SanityTechStackItem[]>(allTechStackQuery, {}, options);
-
-	// Transform Sanity data using the imported function
-	const transformedTechStack = transformSanityTechStack(techStackItems);
-
-	// Return the client component with the fetched data
-	return <TechStackClient techStackData={transformedTechStack} />;
+export function TechStack() {
+	return <TechStackClient techStackData={techStackByCategory} />;
 }

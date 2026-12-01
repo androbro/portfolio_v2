@@ -1,6 +1,6 @@
 "use client";
 
-import type { ProjectItem } from "@/app/sanity/lib/transforms";
+import type { ProjectItem } from "@/app/content/types";
 import { type MotionValue, motion, useTransform } from "motion/react";
 import { useRouter } from "next/navigation";
 import { useRef } from "react";

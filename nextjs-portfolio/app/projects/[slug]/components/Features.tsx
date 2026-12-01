@@ -1,5 +1,5 @@
 import { SectionTitle } from "@/app/components/features/common/SectionTitle";
-import type { ProjectItem } from "@/app/sanity/lib/transforms";
+import type { ProjectItem } from "@/app/content/types";
 import { motion } from "motion/react";
 
 export function Features({ features }: { features: ProjectItem["features"] }) {

@@ -232,15 +232,20 @@ interface ResumeData {
 	profileImage?: string;
 }
 
-// Helper function to convert Portable Text to plain text
-const portableTextToPlain = (blocks: any[]): string => {
-	if (!blocks || !Array.isArray(blocks)) return "";
+// The descriptions in app/content are Markdown; the PDF shows them as one plain paragraph
+const markdownToPlain = (markdown: string): string => {
+	if (!markdown) return "";
 
-	return blocks
-		.map((block) => {
-			if (block._type !== "block" || !block.children) return "";
-			return block.children.map((child: any) => child.text).join("");
-		})
+	return markdown
+		.split("\n")
+		.map((line) =>
+			line
+				.trim()
+				.replace(/^[-*] /, "• ")
+				.replace(/\*\*(.+?)\*\*/g, "$1")
+				.replace(/\*(.+?)\*/g, "$1"),
+		)
+		.filter(Boolean)
 		.join(" ");
 };
 
@@ -354,7 +359,7 @@ export const ResumeTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
 									{formatDate(exp.startDate)} - {exp.endDate ? formatDate(exp.endDate) : "Present"}
 								</Text>
 							</View>
-							<Text style={styles.description}>{portableTextToPlain(exp.description)}</Text>
+							<Text style={styles.description}>{markdownToPlain(exp.description)}</Text>
 						</View>
 					))}
 				</View>
@@ -381,9 +386,9 @@ export const ResumeTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
 					<View style={styles.projectsGrid}>
 						{projects.map((project, index) => (
 							<View key={index} style={styles.projectItem}>
-								{project.slug?.current ? (
+								{project.slug ? (
 									<Link
-										src={`https://www.devulderk.com/projects/${project.slug.current}`}
+										src={`https://www.devulderk.com/projects/${project.slug}`}
 										style={styles.projectTitle}
 									>
 										{project.title}
@@ -406,12 +411,9 @@ export const ResumeTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
 					</View>
 				</View>
 
-				
-
 				{/* Education and Interests - Two Column Layout */}
 				<View style={styles.section}>
 					<View style={styles.twoColumnContainer}>
-
 						{/* Interests Column */}
 						{interests && interests.length > 0 && (
 							<View style={styles.column}>
@@ -437,7 +439,8 @@ export const ResumeTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
 										</Text>
 										{edu.startDate && (
 											<Text style={styles.date}>
-												{formatDate(edu.startDate)} - {edu.endDate ? formatDate(edu.endDate) : "Present"}
+												{formatDate(edu.startDate)} -{" "}
+												{edu.endDate ? formatDate(edu.endDate) : "Present"}
 											</Text>
 										)}
 									</View>

@@ -1,12 +1,12 @@
 import { SectionTitle } from "@/app/components/features/common/SectionTitle";
-import type { ProjectItem } from "@/app/sanity/lib/transforms";
+import type { ProjectItem } from "@/app/content/types";
 import { motion } from "motion/react";
 import Image from "next/image";
 
 export function ScreenshotGallery({
 	screenshots,
 }: {
-	screenshots: ProjectItem["projectScreenshots"];
+	screenshots: ProjectItem["screenshots"];
 }) {
 	if (!screenshots || screenshots.length === 0) return null;
 

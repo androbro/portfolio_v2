@@ -1,9 +1,6 @@
-import { client } from "@/app/sanity/client";
-import { allExperienceQuery, allProjectsQuerySimple } from "@/app/sanity/lib/queries"; // Import queries
-import type { SanityDocument } from "@sanity/client";
+import { experience } from "@/app/content/experience";
+import { projects } from "@/app/content/projects";
 import { HeroClient } from "./HeroClient";
-
-const options = { next: { revalidate: 30 } };
 
 const YEAR_MS = 1000 * 60 * 60 * 24 * 365.25;
 
@@ -39,23 +36,9 @@ function toYearsAndMonths(durationMs: number) {
 	return { years: Math.floor(totalMonths / 12), months: totalMonths % 12 };
 }
 
-export async function Hero() {
-	// Fetch project data from Sanity
-	const projectItems = await client.fetch<SanityDocument[]>(
-		allProjectsQuerySimple, // Use imported query
-		{},
-		options,
-	);
-
-	// Count total projects
-	const projectsCount = projectItems.length;
-
-	// Fetch experience data from Sanity
-	const experienceItems = await client.fetch<SanityDocument[]>(
-		allExperienceQuery, // Use imported query
-		{},
-		options,
-	);
+export function Hero() {
+	const projectsCount = projects.length;
+	const experienceItems = experience;
 
 	// Calculate years of experience
 	const now = Date.now();
