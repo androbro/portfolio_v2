@@ -14,16 +14,13 @@ export type TechStackDataType = Record<string, { name: string; iconUrl: string }
 
 interface TechStackClientProps {
 	techStackData: TechStackDataType;
-	allCategories: string[];
 }
 
-export function TechStackClient({ techStackData, allCategories }: TechStackClientProps) {
+export function TechStackClient({ techStackData }: TechStackClientProps) {
 	const sectionRef = useRef<HTMLDivElement>(null);
 
 	const { showAll, handleShowToggle, getVisibleCategories } = useTechStackToggle({
-		sectionElement: null, // Removed sectionElement since we don't use scroll behavior
 		defaultCategories: DEFAULT_VISIBLE_CATEGORIES,
-		allCategories,
 		techStackData,
 	});
 

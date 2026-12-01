@@ -28,9 +28,26 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	}
 
 	return {
-		title: `${project.title} | Portfolio`,
+		// The layout's title template adds " | Koen De Vulder"
+		title: project.title,
 		description: project.description,
+		alternates: { canonical: `/projects/${resolvedParams.slug}` },
+		openGraph: {
+			type: "article",
+			url: `/projects/${resolvedParams.slug}`,
+			title: project.title,
+			description: project.description,
+			...(project.image ? { images: [{ url: project.image }] } : {}),
+		},
 	};
+}
+
+// Pre-build every project page at deploy time (new projects still render on first visit)
+export async function generateStaticParams() {
+	const slugs = await client.fetch<string[]>(
+		`*[_type == "project" && defined(slug.current)].slug.current`,
+	);
+	return slugs.map((slug) => ({ slug }));
 }
 
 async function getProject(slug: string): Promise<ProjectItem | null> {

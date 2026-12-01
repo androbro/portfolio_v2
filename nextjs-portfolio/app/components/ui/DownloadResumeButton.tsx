@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 interface DownloadResumeButtonProps {
@@ -231,7 +232,12 @@ export const DownloadResumeButton: React.FC<DownloadResumeButtonProps> = ({
 
 			{/* FRENCH CAT EASTER EGG 🐱🇫🇷 */}
 			{showFrenchCat && (
-				<div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/95 animate-in fade-in duration-300 cursor-default px-4 py-8 overflow-y-auto">
+				<motion.div
+					className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/95 cursor-default px-4 py-8 overflow-y-auto"
+					initial={{ opacity: 0 }}
+					animate={{ opacity: 1 }}
+					transition={{ duration: 0.3 }}
+				>
 					<div className="relative flex flex-col items-center gap-4 md:gap-8 p-4 md:p-8 cursor-default max-w-full">
 						{/* GIANT MUTE BUTTON */}
 						<button
@@ -244,31 +250,43 @@ export const DownloadResumeButton: React.FC<DownloadResumeButtonProps> = ({
 						</button>
 
 						{/* French Cat Image */}
-						<div className="mt-12 md:mt-20 animate-in zoom-in duration-700 w-full flex justify-center">
+						<motion.div
+							className="mt-12 md:mt-20 w-full flex justify-center"
+							initial={{ scale: 0.6, opacity: 0 }}
+							animate={{ scale: 1, opacity: 1 }}
+							transition={{ duration: 0.7, ease: "easeOut" }}
+						>
 							<img
 								src="/frenchCat.png"
 								alt="Le Chat Français"
 								className="w-full max-w-xs md:max-w-2xl max-h-[40vh] md:max-h-[70vh] object-contain border-4 md:border-8 border-accent shadow-2xl shadow-accent/50"
 							/>
-						</div>
+						</motion.div>
 
 						{/* Funny Message */}
-						<div className="text-center animate-in slide-in-from-bottom duration-700 px-4">
-							<h2 className="text-3xl md:text-5xl font-bold text-accent mb-2 md:mb-4 animate-pulse">Ooh là là! 🥐</h2>
+						<motion.div
+							className="text-center px-4"
+							initial={{ y: 40, opacity: 0 }}
+							animate={{ y: 0, opacity: 1 }}
+							transition={{ duration: 0.7, ease: "easeOut" }}
+						>
+							<h2 className="text-3xl md:text-5xl font-bold text-accent mb-2 md:mb-4 animate-pulse">
+								Ooh là là! 🥐
+							</h2>
 							<p className="text-base md:text-2xl text-white/90 font-light">
 								I failed French class so hard, they made me retake English!
 							</p>
 							<p className="text-sm md:text-xl text-white/70 mt-1 md:mt-2">
 								My entire French vocabulary: Bonjour, Croissant, and this song 😅
 							</p>
-						</div>
+						</motion.div>
 
 						{/* Click anywhere to close */}
 						<p className="text-xs md:text-sm text-white/50 mt-4 md:absolute md:bottom-4 text-center">
 							Click the mute button or press Escape to save your ears
 						</p>
 					</div>
-				</div>
+				</motion.div>
 			)}
 
 			{/* Hidden audio element */}

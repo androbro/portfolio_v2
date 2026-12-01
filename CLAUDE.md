@@ -5,6 +5,10 @@ Portfolio site: Next.js 15 app in `nextjs-portfolio/`, content from Sanity (stud
 - The site reads Sanity with `@sanity/client` (queries use `defineQuery` from `groq`). Do not add `next-sanity` or `sanity` to the site: they pull the whole CMS into it.
 - The studio runs Sanity 6 in the repo, but the hosted studio is not redeployed (content is rarely edited, and the website does not depend on it). Only mention `npm run deploy:sanity` when a schema change needs to reach the hosted studio.
 
+## SEO
+
+- Site URL, name and description live in `app/siteConfig.ts` (used by metadata, `sitemap.ts`, `robots.ts`). The social preview image is `app/opengraph-image.tsx`.
+
 ## Git workflow
 
 - Always commit and push straight to `master` (the default branch). Do not create feature branches or pull requests.
@@ -28,5 +32,6 @@ There is no automated test suite. Run in `nextjs-portfolio/`:
 
 ## Animations
 
-- Only use `motion` (import from `motion/react`), never `framer-motion`. GSAP is used for the hero animations.
+- Only use `motion` (import from `motion/react`), never `framer-motion`. No other animation libraries (GSAP was removed).
+- `useScroll({ target })` needs the ref attached to a rendered element, otherwise the animated elements stay invisible.
 - Give transitions literal types (`as const`) and type variant objects with motion's `Variants` / `TargetAndTransition`. Plain `string` types break the build.

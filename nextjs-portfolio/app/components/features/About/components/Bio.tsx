@@ -1,5 +1,4 @@
-import type { MotionValue } from "framer-motion";
-import { motion, useTransform } from "motion/react";
+import { type MotionValue, motion, useTransform } from "motion/react";
 
 interface BioProps {
 	scrollYProgress: MotionValue<number>;

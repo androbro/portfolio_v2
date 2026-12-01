@@ -1,7 +1,7 @@
 "use client";
 
 import { PortableText, type PortableTextComponents } from "@portabletext/react";
-import { motion, useScroll, useTransform } from "motion/react";
+import { type MotionValue, motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import { SectionTitle } from "../common/SectionTitle";
 
@@ -96,6 +96,53 @@ function formatPeriod(period: string): string {
 	return `${formatDate(startDate)} - ${formatDate(endDate)}`;
 }
 
+// One component per entry, so the hooks below aren't called inside a loop
+function ExperienceRow({
+	exp,
+	index,
+	scrollYProgress,
+}: {
+	exp: ExperienceItem;
+	index: number;
+	scrollYProgress: MotionValue<number>;
+}) {
+	const itemOpacity = useTransform(
+		scrollYProgress,
+		[0.1 + index * 0.05, 0.2 + index * 0.05, 1],
+		[0, 1, 1],
+	);
+	const itemY = useTransform(
+		scrollYProgress,
+		[0.1 + index * 0.05, 0.2 + index * 0.05, 1],
+		[50, 0, 0],
+	);
+
+	return (
+		<motion.div
+			className="group border-b border-white/10 pb-12 last:border-0"
+			style={{
+				opacity: itemOpacity,
+				y: itemY,
+			}}
+		>
+			<div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-2">
+				<h3 className="text-4xl md:text-5xl font-light group-hover:text-accent transition-colors">
+					{exp.role}
+				</h3>
+				<span className="text-white/60">{formatPeriod(exp.period)}</span>
+			</div>
+			<span className="text-xl text-white/80 mb-4 block">{exp.company}</span>
+			<div className="text-white/70 max-w-3xl font-light">
+				{typeof exp.description === "string" ? (
+					<p className="text-white/70 font-light">{exp.description}</p>
+				) : (
+					<PortableText value={exp.description} components={experiencePortableTextComponents} />
+				)}
+			</div>
+		</motion.div>
+	);
+}
+
 export function ExperienceClient({ experiences }: ExperienceClientProps) {
 	const sectionRef = useRef<HTMLDivElement>(null);
 
@@ -110,47 +157,14 @@ export function ExperienceClient({ experiences }: ExperienceClientProps) {
 				<div className="relative">
 					<SectionTitle title="Work Experience" />
 					<div className="space-y-12">
-						{experiences.map((exp, index) => {
-							const itemOpacity = useTransform(
-								scrollYProgress,
-								[0.1 + index * 0.05, 0.2 + index * 0.05, 1],
-								[0, 1, 1],
-							);
-							const itemY = useTransform(
-								scrollYProgress,
-								[0.1 + index * 0.05, 0.2 + index * 0.05, 1],
-								[50, 0, 0],
-							);
-
-							return (
-								<motion.div
-									key={exp.company}
-									className="group border-b border-white/10 pb-12 last:border-0"
-									style={{
-										opacity: itemOpacity,
-										y: itemY,
-									}}
-								>
-									<div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-2">
-										<h3 className="text-4xl md:text-5xl font-light group-hover:text-accent transition-colors">
-											{exp.role}
-										</h3>
-										<span className="text-white/60">{formatPeriod(exp.period)}</span>
-									</div>
-									<span className="text-xl text-white/80 mb-4 block">{exp.company}</span>
-									<div className="text-white/70 max-w-3xl font-light">
-										{typeof exp.description === "string" ? (
-											<p className="text-white/70 font-light">{exp.description}</p>
-										) : (
-											<PortableText
-												value={exp.description}
-												components={experiencePortableTextComponents}
-											/>
-										)}
-									</div>
-								</motion.div>
-							);
-						})}
+						{experiences.map((exp, index) => (
+							<ExperienceRow
+								key={`${exp.company}-${exp.period}`}
+								exp={exp}
+								index={index}
+								scrollYProgress={scrollYProgress}
+							/>
+						))}
 					</div>
 				</div>
 			</div>

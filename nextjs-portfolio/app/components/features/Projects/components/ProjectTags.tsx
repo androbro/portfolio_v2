@@ -21,14 +21,12 @@ export function ProjectTags({ tags, isExpanded, smoothTransition }: ProjectTagsP
 			layout="position"
 			transition={smoothTransition}
 		>
-			{tags.slice(0, isExpanded ? tags.length : 3).map((tag, i) => (
+			{tags.slice(0, isExpanded ? tags.length : 3).map((tag) => (
 				<motion.span
 					key={tag}
 					className="px-2 py-1 bg-white/5 rounded text-xs text-white/70"
 					layout="position"
 					transition={smoothTransition}
-					initial={!isExpanded && i >= 3 ? { opacity: 0, scale: 0.8 } : undefined}
-					animate={{ opacity: 1, scale: 1 }}
 				>
 					{tag}
 				</motion.span>

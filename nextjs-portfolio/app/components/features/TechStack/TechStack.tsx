@@ -4,7 +4,6 @@ import { type SanityTechStackItem, transformSanityTechStack } from "@/app/sanity
 import { TechStackClient } from "./TechStackClient";
 
 // Query and options for Sanity
-// const TECHSTACK_QUERY = `*[_type == "techStack"]`;
 const options = { next: { revalidate: 30 } };
 
 export async function TechStack() {
@@ -14,9 +13,6 @@ export async function TechStack() {
 	// Transform Sanity data using the imported function
 	const transformedTechStack = transformSanityTechStack(techStackItems);
 
-	// Get all category names from the transformed data
-	const allCategories = Object.keys(transformedTechStack);
-
 	// Return the client component with the fetched data
-	return <TechStackClient techStackData={transformedTechStack} allCategories={allCategories} />;
+	return <TechStackClient techStackData={transformedTechStack} />;
 }

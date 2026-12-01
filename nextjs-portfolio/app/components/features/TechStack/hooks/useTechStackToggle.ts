@@ -20,9 +20,7 @@ type TechData = {
 type CategoryEntry = [string, TechData];
 
 interface UseTechStackToggleProps {
-	sectionElement: HTMLElement | null;
 	defaultCategories: string[];
-	allCategories: string[];
 	techStackData: TechStackDataType;
 }
 
