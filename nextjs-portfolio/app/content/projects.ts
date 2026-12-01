@@ -13,7 +13,12 @@ export const projects: ProjectItem[] = [
 		cardImage: "/images/projects/unwindr-event-planner.webp",
 		tags: ["Typescript", "PostHog", "Javascript", "HTML", "Vitest", "ViteJs", "Git"],
 		features: [
-			"Democratic voting system for dates and restaurant selectionReal-time event-specific chat with emoji reactionsComprehensive RSVP management with attendance trackingSmart email notifications for events, votes, and updatesGuest invitation system for external participantsDietary preferences management for restaurant planning",
+			"Democratic voting system for dates and restaurant selection",
+			"Real-time event-specific chat with emoji reactions",
+			"Comprehensive RSVP management with attendance tracking",
+			"Smart email notifications for events, votes, and updates",
+			"Guest invitation system for external participants",
+			"Dietary preferences management for restaurant planning",
 		],
 		challenges: [
 			{

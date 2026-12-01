@@ -1,16 +1,11 @@
 // Shown while a project page loads (pages are pre-built, so this is rare)
 export default function Loading() {
 	return (
-		<main className="mx-auto w-full max-w-6xl px-6 md:px-10 pt-28 pb-24">
-			<div className="grid gap-10 lg:grid-cols-2 lg:items-center">
-				<div className="space-y-5">
-					<div className="h-4 w-32 rounded bg-white/10 animate-pulse" />
-					<div className="h-14 w-3/4 rounded bg-white/10 animate-pulse" />
-					<div className="h-5 w-full rounded bg-white/10 animate-pulse" />
-					<div className="h-5 w-5/6 rounded bg-white/10 animate-pulse" />
-				</div>
-				<div className="h-72 md:h-96 rounded-2xl bg-white/10 animate-pulse" />
-			</div>
+		<main className="mx-auto flex max-w-5xl flex-col items-center px-6 pt-28">
+			<div className="mb-12 h-64 w-full max-w-3xl rounded-2xl bg-white/10 animate-pulse md:h-[26rem]" />
+			<div className="mb-4 h-4 w-32 rounded bg-white/10 animate-pulse" />
+			<div className="mb-6 h-14 w-2/3 rounded bg-white/10 animate-pulse" />
+			<div className="h-5 w-1/2 rounded bg-white/10 animate-pulse" />
 		</main>
 	);
 }

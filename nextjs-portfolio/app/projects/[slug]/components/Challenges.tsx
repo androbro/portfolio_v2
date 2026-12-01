@@ -1,34 +1,31 @@
-import { SectionTitle } from "@/app/components/features/common/SectionTitle";
 import { fadeInUp } from "@/app/components/ui/fadeIn";
 import type { ProjectItem } from "@/app/content/types";
 import { motion } from "motion/react";
+import { SectionHeading } from "./SectionHeading";
 
 export function Challenges({ challenges }: { challenges: ProjectItem["challenges"] }) {
 	if (challenges.length === 0) return null;
 
 	return (
-		<div className="mt-24">
-			<SectionTitle title="Challenges" />
-			<ol className="space-y-4">
-				{challenges.map((item, index) => (
-					<motion.li
+		<div className="mx-auto mt-28 max-w-3xl px-6">
+			<SectionHeading kicker="Behind the scenes" title="Challenges" />
+			<div className="space-y-14">
+				{challenges.map((item) => (
+					<motion.blockquote
 						key={item.challenge}
-						className="grid gap-4 rounded-xl border border-white/10 bg-white/5 p-6 md:grid-cols-[3rem_1fr]"
+						className="border-l-2 border-accent pl-6"
 						{...fadeInUp()}
 					>
-						<span className="font-mono text-2xl text-accent">
-							{String(index + 1).padStart(2, "0")}
-						</span>
-						<div>
-							<h3 className="mb-4 text-lg font-medium text-white md:text-xl">{item.challenge}</h3>
-							<p className="mb-1 text-xs font-medium uppercase tracking-widest text-white/40">
-								Solution
-							</p>
-							<p className="leading-relaxed text-white/70">{item.solution}</p>
-						</div>
-					</motion.li>
+						<p className="mb-5 text-2xl font-light leading-snug text-white md:text-3xl">
+							{item.challenge}
+						</p>
+						<p className="mb-2 text-xs font-medium uppercase tracking-widest text-white/40">
+							How I solved it
+						</p>
+						<p className="text-lg font-light leading-relaxed text-white/70">{item.solution}</p>
+					</motion.blockquote>
 				))}
-			</ol>
+			</div>
 		</div>
 	);
 }
