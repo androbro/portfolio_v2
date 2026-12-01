@@ -253,7 +253,7 @@ The result is a modern, maintainable website that serves as an effective busines
 	{
 		slug: "portfolio-v1",
 		title: "Portfolio V1",
-		year: "2025",
+		year: "2024",
 		duration: "2 weeks",
 		description:
 			"My first personal portfolio website, built using Vite, designed primarily to showcase my frontend projects, provide my resume for download, and offer a basic contact method.",
@@ -311,9 +311,172 @@ The result is a modern, maintainable website that serves as an effective busines
 `,
 	},
 	{
+		slug: "cargo-loader",
+		title: "Cargo Loader",
+		year: "2023",
+		duration: "2 months",
+		description:
+			"A React Native mobile app for Zebra devices that validates and tracks cargo items by scanning barcodes as they are loaded onto shipments, ensuring accuracy and security.",
+		image: "/images/projects/cargo-loader.webp",
+		cardImage: "/images/projects/cargo-loader-card.webp",
+		tags: ["Typescript", "Javascript", "Redux", "React", "VS Code", "Storybook"],
+		features: [
+			"Real-time barcode scanning via Zebra device hardware integration.",
+			"Item validation against shipment data.",
+			"Tracking and logging of loaded items.",
+			"Robust offline capability with automatic data synchronization upon network restoration.",
+			"Optimized interface for dedicated Android Zebra scanning hardware.",
+		],
+		challenges: [
+			{
+				challenge:
+					"Integrating the native Zebra scanning hardware/SDK seamlessly with the React Native framework.",
+				solution:
+					"Developed a native module (or utilized an existing library) to bridge the Zebra DataWedge API (or specific SDK) with the React Native application, enabling direct capture of scan data as input.",
+			},
+			{
+				challenge:
+					"Ensuring continuous operation and data integrity despite potentially intermittent network connectivity within large warehouse environments.",
+				solution:
+					"Implemented an offline-first architecture using a local device database (e.g., AsyncStorage, SQLite) to cache scanned data and application state during network outages. Developed a synchronization mechanism to automatically push queued data to the backend server when connectivity resumes.",
+			},
+		],
+		screenshots: [],
+		fullDescription: `This mobile application, built with React Native for Zebra Android scanners, streamlines the cargo loading process. Warehouse staff scan each box's barcode as it enters a container. The system provides real-time validation against the shipment manifest, ensuring the correct items are loaded and preventing errors or misplaced inventory. This enhances loading accuracy, security, and provides essential visibility into the shipment status.
+`,
+	},
+	{
+		slug: "cargo-counter",
+		title: "Cargo Load Count",
+		year: "2023",
+		duration: "2 months",
+		description:
+			"A React Native mobile app for Zebra devices used during unloading to quickly count cargo by scanning one item for details and then entering stack dimensions.",
+		image: "/images/projects/cargo-counter.webp",
+		cardImage: "/images/projects/cargo-loader-card.webp",
+		tags: ["Typescript", "Javascript", "Redux", "React", "VS Code", "Storybook"],
+		features: [
+			"Barcode scanning for quick product/shipment identification",
+			"Intuitive interface for inputting stack dimensions (rows, height)",
+			"Comparison with expected quantities to identify potential shortages or overages",
+			"Offline capability for count entry and submission queueing, with subsequent data synchronization",
+			"Optimized workflow for rapid use on Zebra Android scanners",
+		],
+		challenges: [
+			{
+				challenge: "Integrating the native Zebra scanning hardware/SDK with React Native",
+				solution:
+					"Utilized a native module or library to connect the Zebra scanning functionality to the React Native application",
+			},
+			{
+				challenge:
+					"Handling potential network drops after the initial item lookup but before count submission",
+				solution:
+					"Implemented local caching for entered count data and employed an offline submission queue. If the network connection drops after the initial lookup, the count can still be entered and saved locally, then synchronized automatically upon reconnection",
+			},
+			{
+				challenge: "Ensuring fast and reliable data lookup from the backend upon scanning",
+				solution:
+					"Optimized backend API endpoints and database queries for rapid retrieval of product/shipment information post-scan",
+			},
+		],
+		screenshots: [],
+		fullDescription: `Designed for warehouse efficiency during the unloading process, this React Native application runs on Zebra Android scanners. Users initiate the process by scanning a single box within a stack to retrieve product and shipment details via a cloud lookup. They then visually count the stack's dimensions (rows and height) and input these numbers into the app. The application instantly calculates the total quantity, compares it against expected counts from the shipment data, and flags potential discrepancies, significantly streamlining inventory receiving.
+`,
+	},
+	{
+		slug: "cargo-inspector",
+		title: "Cargo Inspector",
+		year: "2023",
+		duration: "2 months",
+		description:
+			"A React Native mobile inspection tool for Zebra devices allowing users to scan cargo, record detailed inspection results (issues or approval), and update its status in the logistics workflow.",
+		image: "/images/projects/cargo-inspector.webp",
+		cardImage: "/images/projects/cargo-loader-card.webp",
+		tags: ["Typescript", "Javascript", "Redux", "React", "VS Code", "Storybook"],
+		features: [
+			"Barcode and QR code scanning for precise item identification using Zebra hardware",
+			"Display of item/shipment details pertinent to the inspection task",
+			"Structured interface for recording inspection findings (e.g., issue descriptions, predefined categories, pass/fail status)",
+			"Real-time (or queued offline) submission of inspection results to update the backend system",
+			"Offline capability allowing inspectors to record findings without constant connectivity, followed by synchronization",
+			"User experience tailored for inspection workflows on Zebra Android devices",
+		],
+		challenges: [
+			{
+				challenge: "Integrating the native Zebra scanning hardware/SDK with React Native",
+				solution:
+					"Leveraged a native module or bridge library to integrate Zebra scanning capabilities into the React Native application.",
+			},
+			{
+				challenge:
+					"Designing an efficient and clear user interface for recording potentially varied inspection details while offline or online",
+				solution:
+					"Designed user-friendly forms and input methods, potentially including dropdowns for common issues or text fields for detailed notes, ensuring ease of use during the inspection process.",
+			},
+			{
+				challenge:
+					"Ensuring reliable data capture and synchronization for critical inspection results",
+				solution:
+					"Implemented robust local storage to securely save inspection results entered while offline. A reliable data synchronization process ensures findings are uploaded to the backend once network access is available.",
+			},
+		],
+		screenshots: [],
+		fullDescription: `This React Native application, deployed on Zebra Android scanners, functions as a dedicated tool for targeted cargo inspections. Inspectors use the device to scan a specific box's barcode or QR code, retrieving relevant details. After performing a physical inspection of the contents, they utilize the app's interface to record the outcome – either documenting specific issues found or confirming the item meets quality standards and is approved to proceed. This action updates the item's status within the backend logistics system, ensuring quality control and maintaining traceability.
+`,
+	},
+	{
+		slug: "transport-issue-logger",
+		title: "Transport Issue Logger",
+		year: "2023",
+		duration: "14 months",
+		description:
+			"A web application built with Next.js and PrimeReact for logging and managing various operational issues within a transport company, featuring a highly customizable interface for defining issue types and details.",
+		image: "/images/projects/transport-issue-logger.webp",
+		cardImage: "/images/projects/transport-issue-logger-card.webp",
+		tags: ["Javascript"],
+		features: [
+			"Comprehensive issue logging system for diverse transport-related incidents",
+			"Modern web application architecture using Next.js",
+			"Rich and consistent user interface powered by the PrimeReact component library",
+			"Highly Customizable UI: Allows administrators to define and manage options for dropdown lists (e.g., issue types, locations, reasons) used in issue reporting forms",
+			"Centralized platform for recording and potentially tracking issue details (scope might include status updates, assignments etc.)",
+			"Likely includes user authentication and role-based access control (for customization vs. logging)",
+		],
+		challenges: [
+			{
+				challenge:
+					"Architecting and implementing the dynamic UI customization feature, allowing administrators to modify form options directly through the interface without requiring code changes",
+				solution:
+					"Implemented backend functionality (likely via Next.js API routes or a dedicated API service) to manage CRUD (Create, Read, Update, Delete) operations for the customizable UI elements (e.g., dropdown options). Stored these configurations in a database, possibly using flexible structures like JSON fields or related tables.",
+			},
+			{
+				challenge:
+					"Designing a flexible backend data structure (database schema) capable of storing both the standard issue data and the user-defined configurations for form fields",
+				solution:
+					"Developed frontend components that fetch the relevant UI configuration data before rendering the issue logging forms. Used this data to dynamically populate dropdowns and potentially alter form structures using conditional rendering in React.",
+			},
+			{
+				challenge:
+					"Developing the frontend logic to dynamically fetch these configurations and render the issue reporting forms accordingly",
+				solution:
+					"Leveraged the extensive props and APIs provided by PrimeReact components (like Dropdown, InputText, etc.) to bind them to the dynamic data structures and configurations",
+			},
+			{
+				challenge:
+					"Ensuring data integrity and usability when forms can be altered by administrators",
+				solution:
+					"Established robust data validation on both client and server sides to handle the variable nature of the forms and ensure consistent data capture. Created an administrative interface for managing the customizations intuitively",
+			},
+		],
+		screenshots: [],
+		fullDescription: `The Transport Issue Logger is a specialized web application developed using Next.js, designed to streamline the process of reporting and tracking operational incidents within a transportation firm. It provides a centralized platform for employees to log diverse issues such as damaged cargo, lost shipments, product contamination, vehicle incidents, or delays. A key strength of the application is its user-configurable interface; administrators can customize dropdown values and potentially other form fields used during ticket creation (e.g., defining specific issue types, severity levels, departments involved), tailoring the system precisely to the company's operational needs and terminology. This ensures relevant data capture and facilitates better reporting and analysis.
+`,
+	},
+	{
 		slug: "road-work-planner",
 		title: "Road Work Planner",
-		year: "2025",
+		year: "2022",
 		duration: "6 months",
 		description:
 			"An Angular web application utilizing the Google Maps API, enabling city planners or companies to visually map planned road works, automatically identifying and facilitating notifications for affected addresses.",
@@ -362,169 +525,6 @@ The result is a modern, maintainable website that serves as an effective busines
 		],
 		screenshots: [],
 		fullDescription: `This application, developed using the Angular framework, serves as a crucial planning and communication tool for managing urban road works. It provides users (such as city officials or utility companies) with an interactive Google Map interface. Using drawing tools, users can precisely outline the geographic areas scheduled for work (e.g., fiber optic cable installation). The system then leverages geospatial processing to automatically identify all street addresses located within these drawn boundaries. Based on this list, the application integrates with notification systems to dispatch alerts via email or traditional post to affected residents and businesses, informing them about the nature, timing, and potential impact of the works.
-`,
-	},
-	{
-		slug: "cargo-loader",
-		title: "Cargo Loader",
-		year: "2025",
-		duration: "2 months",
-		description:
-			"A React Native mobile app for Zebra devices that validates and tracks cargo items by scanning barcodes as they are loaded onto shipments, ensuring accuracy and security.",
-		image: "/images/projects/cargo-loader.webp",
-		cardImage: "/images/projects/cargo-loader-card.webp",
-		tags: ["Typescript", "Javascript", "Redux", "React", "VS Code", "Storybook"],
-		features: [
-			"Real-time barcode scanning via Zebra device hardware integration.",
-			"Item validation against shipment data.",
-			"Tracking and logging of loaded items.",
-			"Robust offline capability with automatic data synchronization upon network restoration.",
-			"Optimized interface for dedicated Android Zebra scanning hardware.",
-		],
-		challenges: [
-			{
-				challenge:
-					"Integrating the native Zebra scanning hardware/SDK seamlessly with the React Native framework.",
-				solution:
-					"Developed a native module (or utilized an existing library) to bridge the Zebra DataWedge API (or specific SDK) with the React Native application, enabling direct capture of scan data as input.",
-			},
-			{
-				challenge:
-					"Ensuring continuous operation and data integrity despite potentially intermittent network connectivity within large warehouse environments.",
-				solution:
-					"Implemented an offline-first architecture using a local device database (e.g., AsyncStorage, SQLite) to cache scanned data and application state during network outages. Developed a synchronization mechanism to automatically push queued data to the backend server when connectivity resumes.",
-			},
-		],
-		screenshots: [],
-		fullDescription: `This mobile application, built with React Native for Zebra Android scanners, streamlines the cargo loading process. Warehouse staff scan each box's barcode as it enters a container. The system provides real-time validation against the shipment manifest, ensuring the correct items are loaded and preventing errors or misplaced inventory. This enhances loading accuracy, security, and provides essential visibility into the shipment status.
-`,
-	},
-	{
-		slug: "cargo-counter",
-		title: "Cargo Load Count",
-		year: "2025",
-		duration: "2 months",
-		description:
-			"A React Native mobile app for Zebra devices used during unloading to quickly count cargo by scanning one item for details and then entering stack dimensions.",
-		image: "/images/projects/cargo-counter.webp",
-		cardImage: "/images/projects/cargo-loader-card.webp",
-		tags: ["Typescript", "Javascript", "Redux", "React", "VS Code", "Storybook"],
-		features: [
-			"Barcode scanning for quick product/shipment identification",
-			"Intuitive interface for inputting stack dimensions (rows, height)",
-			"Comparison with expected quantities to identify potential shortages or overages",
-			"Offline capability for count entry and submission queueing, with subsequent data synchronization",
-			"Optimized workflow for rapid use on Zebra Android scanners",
-		],
-		challenges: [
-			{
-				challenge: "Integrating the native Zebra scanning hardware/SDK with React Native",
-				solution:
-					"Utilized a native module or library to connect the Zebra scanning functionality to the React Native application",
-			},
-			{
-				challenge:
-					"Handling potential network drops after the initial item lookup but before count submission",
-				solution:
-					"Implemented local caching for entered count data and employed an offline submission queue. If the network connection drops after the initial lookup, the count can still be entered and saved locally, then synchronized automatically upon reconnection",
-			},
-			{
-				challenge: "Ensuring fast and reliable data lookup from the backend upon scanning",
-				solution:
-					"Optimized backend API endpoints and database queries for rapid retrieval of product/shipment information post-scan",
-			},
-		],
-		screenshots: [],
-		fullDescription: `Designed for warehouse efficiency during the unloading process, this React Native application runs on Zebra Android scanners. Users initiate the process by scanning a single box within a stack to retrieve product and shipment details via a cloud lookup. They then visually count the stack's dimensions (rows and height) and input these numbers into the app. The application instantly calculates the total quantity, compares it against expected counts from the shipment data, and flags potential discrepancies, significantly streamlining inventory receiving.
-`,
-	},
-	{
-		slug: "cargo-inspector",
-		title: "Cargo Inspector",
-		year: "2025",
-		duration: "2 months",
-		description:
-			"A React Native mobile inspection tool for Zebra devices allowing users to scan cargo, record detailed inspection results (issues or approval), and update its status in the logistics workflow.",
-		image: "/images/projects/cargo-inspector.webp",
-		cardImage: "/images/projects/cargo-loader-card.webp",
-		tags: ["Typescript", "Javascript", "Redux", "React", "VS Code", "Storybook"],
-		features: [
-			"Barcode and QR code scanning for precise item identification using Zebra hardware",
-			"Display of item/shipment details pertinent to the inspection task",
-			"Structured interface for recording inspection findings (e.g., issue descriptions, predefined categories, pass/fail status)",
-			"Real-time (or queued offline) submission of inspection results to update the backend system",
-			"Offline capability allowing inspectors to record findings without constant connectivity, followed by synchronization",
-			"User experience tailored for inspection workflows on Zebra Android devices",
-		],
-		challenges: [
-			{
-				challenge: "Integrating the native Zebra scanning hardware/SDK with React Native",
-				solution:
-					"Leveraged a native module or bridge library to integrate Zebra scanning capabilities into the React Native application.",
-			},
-			{
-				challenge:
-					"Designing an efficient and clear user interface for recording potentially varied inspection details while offline or online",
-				solution:
-					"Designed user-friendly forms and input methods, potentially including dropdowns for common issues or text fields for detailed notes, ensuring ease of use during the inspection process.",
-			},
-			{
-				challenge:
-					"Ensuring reliable data capture and synchronization for critical inspection results",
-				solution:
-					"Implemented robust local storage to securely save inspection results entered while offline. A reliable data synchronization process ensures findings are uploaded to the backend once network access is available.",
-			},
-		],
-		screenshots: [],
-		fullDescription: `This React Native application, deployed on Zebra Android scanners, functions as a dedicated tool for targeted cargo inspections. Inspectors use the device to scan a specific box's barcode or QR code, retrieving relevant details. After performing a physical inspection of the contents, they utilize the app's interface to record the outcome – either documenting specific issues found or confirming the item meets quality standards and is approved to proceed. This action updates the item's status within the backend logistics system, ensuring quality control and maintaining traceability.
-`,
-	},
-	{
-		slug: "transport-issue-logger",
-		title: "Transport Issue Logger",
-		year: "2025",
-		duration: "14 months",
-		description:
-			"A web application built with Next.js and PrimeReact for logging and managing various operational issues within a transport company, featuring a highly customizable interface for defining issue types and details.",
-		image: "/images/projects/transport-issue-logger.webp",
-		cardImage: "/images/projects/transport-issue-logger-card.webp",
-		tags: ["Javascript"],
-		features: [
-			"Comprehensive issue logging system for diverse transport-related incidents",
-			"Modern web application architecture using Next.js",
-			"Rich and consistent user interface powered by the PrimeReact component library",
-			"Highly Customizable UI: Allows administrators to define and manage options for dropdown lists (e.g., issue types, locations, reasons) used in issue reporting forms",
-			"Centralized platform for recording and potentially tracking issue details (scope might include status updates, assignments etc.)",
-			"Likely includes user authentication and role-based access control (for customization vs. logging)",
-		],
-		challenges: [
-			{
-				challenge:
-					"Architecting and implementing the dynamic UI customization feature, allowing administrators to modify form options directly through the interface without requiring code changes",
-				solution:
-					"Implemented backend functionality (likely via Next.js API routes or a dedicated API service) to manage CRUD (Create, Read, Update, Delete) operations for the customizable UI elements (e.g., dropdown options). Stored these configurations in a database, possibly using flexible structures like JSON fields or related tables.",
-			},
-			{
-				challenge:
-					"Designing a flexible backend data structure (database schema) capable of storing both the standard issue data and the user-defined configurations for form fields",
-				solution:
-					"Developed frontend components that fetch the relevant UI configuration data before rendering the issue logging forms. Used this data to dynamically populate dropdowns and potentially alter form structures using conditional rendering in React.",
-			},
-			{
-				challenge:
-					"Developing the frontend logic to dynamically fetch these configurations and render the issue reporting forms accordingly",
-				solution:
-					"Leveraged the extensive props and APIs provided by PrimeReact components (like Dropdown, InputText, etc.) to bind them to the dynamic data structures and configurations",
-			},
-			{
-				challenge:
-					"Ensuring data integrity and usability when forms can be altered by administrators",
-				solution:
-					"Established robust data validation on both client and server sides to handle the variable nature of the forms and ensure consistent data capture. Created an administrative interface for managing the customizations intuitively",
-			},
-		],
-		screenshots: [],
-		fullDescription: `The Transport Issue Logger is a specialized web application developed using Next.js, designed to streamline the process of reporting and tracking operational incidents within a transportation firm. It provides a centralized platform for employees to log diverse issues such as damaged cargo, lost shipments, product contamination, vehicle incidents, or delays. A key strength of the application is its user-configurable interface; administrators can customize dropdown values and potentially other form fields used during ticket creation (e.g., defining specific issue types, severity levels, departments involved), tailoring the system precisely to the company's operational needs and terminology. This ensures relevant data capture and facilitates better reporting and analysis.
 `,
 	},
 ];
