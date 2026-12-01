@@ -1,28 +1,34 @@
 import { SectionTitle } from "@/app/components/features/common/SectionTitle";
+import { fadeInUp } from "@/app/components/ui/fadeIn";
 import type { ProjectItem } from "@/app/content/types";
 import { motion } from "motion/react";
 
 export function Challenges({ challenges }: { challenges: ProjectItem["challenges"] }) {
-	if (!challenges || challenges.length === 0) return null;
+	if (challenges.length === 0) return null;
 
 	return (
-		<div className="mt-12">
+		<div className="mt-24">
 			<SectionTitle title="Challenges" />
-			<div className="space-y-8">
+			<ol className="space-y-4">
 				{challenges.map((item, index) => (
-					<motion.div
-						key={`challenge-${item.challenge.substring(0, 10)}-${index}`}
-						className="bg-white/5 p-6 rounded-lg"
-						initial={{ opacity: 0, y: 20 }}
-						whileInView={{ opacity: 1, y: 0 }}
-						transition={{ duration: 0.5, delay: index * 0.1 }}
-						viewport={{ once: true }}
+					<motion.li
+						key={item.challenge}
+						className="grid gap-4 rounded-xl border border-white/10 bg-white/5 p-6 md:grid-cols-[3rem_1fr]"
+						{...fadeInUp()}
 					>
-						<h3 className="text-xl font-medium text-accent mb-3">{item.challenge}</h3>
-						<p className="text-white/80">{item.solution}</p>
-					</motion.div>
+						<span className="font-mono text-2xl text-accent">
+							{String(index + 1).padStart(2, "0")}
+						</span>
+						<div>
+							<h3 className="mb-4 text-lg font-medium text-white md:text-xl">{item.challenge}</h3>
+							<p className="mb-1 text-xs font-medium uppercase tracking-widest text-white/40">
+								Solution
+							</p>
+							<p className="leading-relaxed text-white/70">{item.solution}</p>
+						</div>
+					</motion.li>
 				))}
-			</div>
+			</ol>
 		</div>
 	);
 }

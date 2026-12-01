@@ -120,9 +120,8 @@ The design was created entirely in Figma through an iterative process with busin
 
 **Content Creation**
 
-All media assets were custom
+All media assets were custom-created for the website:
 
-- created for the website:
 - Professional video production showcasing company services
 - Custom photography capturing the company's work environment and team
 - Carefully crafted copy and messaging aligned with brand identity

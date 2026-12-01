@@ -41,11 +41,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProjectPage({ params }: Props) {
 	const { slug } = await params;
-	const project = getProject(slug);
+	const index = projects.findIndex((project) => project.slug === slug);
 
-	if (!project) {
+	if (index === -1) {
 		notFound();
 	}
 
-	return <ProjectDetails project={project} />;
+	// Previous/next in the same order as the home page (wraps around)
+	const previous = projects[(index - 1 + projects.length) % projects.length];
+	const next = projects[(index + 1) % projects.length];
+
+	return <ProjectDetails project={projects[index]} previous={previous} next={next} />;
 }

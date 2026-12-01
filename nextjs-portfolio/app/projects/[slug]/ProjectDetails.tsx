@@ -1,38 +1,43 @@
 "use client";
 
+import { Markdown } from "@/app/components/ui/Markdown";
+import { fadeInUp } from "@/app/components/ui/fadeIn";
 import type { ProjectItem } from "@/app/content/types";
 import { motion } from "motion/react";
-import { BackLink, ProjectContent, ProjectHeader } from "./components";
+import {
+	BackLink,
+	Challenges,
+	Features,
+	ProjectFacts,
+	ProjectHeader,
+	ProjectNav,
+	ScreenshotGallery,
+} from "./components";
 
-export default function ProjectDetails({ project }: { project: ProjectItem }) {
+interface ProjectDetailsProps {
+	project: ProjectItem;
+	previous: ProjectItem;
+	next: ProjectItem;
+}
+
+export default function ProjectDetails({ project, previous, next }: ProjectDetailsProps) {
 	return (
-		<main className="min-h-screen">
-			{/* Project Header Section */}
-			<div id="project-header" className="flex items-center justify-center md:pt-20">
-				<div className="content-container md:w-4xl lg:w-6xl xl:w-7xl">
-					<motion.div
-						initial={{ opacity: 0, y: 20 }}
-						animate={{ opacity: 1, y: 0 }}
-						transition={{ duration: 0.5 }}
-					>
-						<BackLink />
-						<ProjectHeader project={project} />
-					</motion.div>
-				</div>
+		<main className="mx-auto w-full max-w-6xl px-6 md:px-10 pt-28 pb-24">
+			<BackLink />
+			<ProjectHeader project={project} />
+
+			{/* Story + facts. On mobile the facts come first, on desktop they sit in a sticky sidebar */}
+			<div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-16">
+				<motion.article {...fadeInUp()}>
+					<Markdown variant="project">{project.fullDescription || project.description}</Markdown>
+				</motion.article>
+				<ProjectFacts project={project} />
 			</div>
 
-			{/* Project Content Section */}
-			<div id="project-content" className="flex items-center justify-center m-6 mt-2 ">
-				<div className="content-container md:w-4xl lg:w-6xl xl:w-7xl">
-					<motion.div
-						initial={{ opacity: 0, y: 20 }}
-						animate={{ opacity: 1, y: 0 }}
-						transition={{ duration: 0.5, delay: 0.1 }}
-					>
-						<ProjectContent project={project} />
-					</motion.div>
-				</div>
-			</div>
+			<Features features={project.features} />
+			<Challenges challenges={project.challenges} />
+			<ScreenshotGallery screenshots={project.screenshots} title={project.title} />
+			<ProjectNav previous={previous} next={next} />
 		</main>
 	);
 }

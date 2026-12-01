@@ -2,92 +2,74 @@ import type { ProjectItem } from "@/app/content/types";
 import { motion } from "motion/react";
 import Image from "next/image";
 
+const appear = (delay: number) =>
+	({
+		initial: { opacity: 0, y: 20 },
+		animate: { opacity: 1, y: 0 },
+		transition: { duration: 0.5, ease: "easeOut", delay },
+	}) as const;
+
 export function ProjectHeader({ project }: { project: ProjectItem }) {
 	return (
-		<header className="mb-6">
-			{/* title */}
-			<motion.h1
-				className="text-4xl md:text-5xl font-light mb-4"
-				initial={{ opacity: 0, y: 20 }}
-				animate={{ opacity: 1, y: 0 }}
-				transition={{ duration: 0.5 }}
-			>
-				{project.title}
-			</motion.h1>
+		<header className="mb-16 grid gap-10 lg:mb-24 lg:grid-cols-2 lg:items-center lg:gap-16">
+			<div>
+				<motion.p
+					className="mb-4 text-sm font-medium uppercase tracking-widest text-accent"
+					{...appear(0)}
+				>
+					{project.year}
+					{project.duration && <span className="text-white/50"> · {project.duration}</span>}
+				</motion.p>
+				<motion.h1 className="mb-6 text-4xl font-light md:text-6xl" {...appear(0.05)}>
+					{project.title}
+				</motion.h1>
+				<motion.p
+					className="mb-8 max-w-xl text-lg font-light leading-relaxed text-white/70 md:text-xl"
+					{...appear(0.1)}
+				>
+					{project.description}
+				</motion.p>
 
-			{/* duration and project links */}
-			<motion.div
-				initial={{ opacity: 0, y: 20 }}
-				animate={{ opacity: 1, y: 0 }}
-				transition={{ duration: 0.5, delay: 0.1 }}
-				className="flex flex-wrap items-center gap-4 text-white/60 mb-6"
-			>
-				<span>{project.year}</span>
-				{project.duration && <span className="text-white/60">Duration: {project.duration}</span>}
-				{project.url && (
-					<a
-						href={project.url}
-						target="_blank"
-						rel="noopener noreferrer"
-						className="flex items-center gap-2 px-4 py-2 bg-accent text-black rounded-md hover:bg-accent/90 transition-all duration-200 font-medium ml-auto"
-					>
-						<svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-							<path
-								strokeLinecap="round"
-								strokeLinejoin="round"
-								strokeWidth={2}
-								d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-							/>
-						</svg>
-						<span>Visit Website</span>
-					</a>
+				{(project.url || project.repositoryUrl) && (
+					<motion.div className="flex flex-wrap gap-3" {...appear(0.15)}>
+						{project.url && (
+							<a
+								href={project.url}
+								target="_blank"
+								rel="noopener noreferrer"
+								className="inline-flex items-center gap-2 bg-accent px-5 py-2.5 font-medium text-black transition-colors hover:bg-white"
+							>
+								Visit website <span aria-hidden="true">↗</span>
+							</a>
+						)}
+						{project.repositoryUrl && (
+							<a
+								href={project.repositoryUrl}
+								target="_blank"
+								rel="noopener noreferrer"
+								className="inline-flex items-center gap-2 border border-white/20 px-5 py-2.5 text-white transition-colors hover:border-accent hover:text-accent"
+							>
+								Source code <span aria-hidden="true">↗</span>
+							</a>
+						)}
+					</motion.div>
 				)}
-				{project.repositoryUrl && (
-					<a
-						href={project.repositoryUrl}
-						target="_blank"
-						rel="noopener noreferrer"
-						className="flex items-center gap-2 px-4 py-2 border border-white/20 text-white rounded-md hover:bg-white/10 transition-all duration-200"
-					>
-						<svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-							<path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-						</svg>
-						<span>Source Code</span>
-					</a>
-				)}
-			</motion.div>
+			</div>
 
-			{/* image */}
 			{project.image && (
 				<motion.div
-					className="relative w-full h-[400px] mb-4 rounded-lg overflow-hidden"
-					initial={{ opacity: 0, y: 20 }}
-					animate={{ opacity: 1, y: 0 }}
-					transition={{ duration: 0.5, delay: 0.2 }}
+					className="relative h-72 overflow-hidden rounded-2xl border border-white/10 bg-black/30 md:h-96 lg:h-[28rem]"
+					{...appear(0.1)}
 				>
+					{/* contain: project images range from phone screenshots to wide banners */}
 					<Image
 						src={project.image}
-						alt={`${project.title} project`}
+						alt={`${project.title} preview`}
 						fill
-						className="object-cover"
 						priority
+						sizes="(min-width: 1024px) 560px, 100vw"
+						className="object-contain p-6"
 					/>
-				</motion.div>
-			)}
-
-			{/* tags */}
-			{project.tags && project.tags.length > 0 && (
-				<motion.div
-					className="flex flex-wrap gap-2"
-					initial={{ opacity: 0, y: 20 }}
-					animate={{ opacity: 1, y: 0 }}
-					transition={{ duration: 0.5, delay: 0.3 }}
-				>
-					{project.tags.map((tag) => (
-						<span key={tag} className="px-2 py-1 text-xs bg-white/10 rounded-md">
-							{tag}
-						</span>
-					))}
 				</motion.div>
 			)}
 		</header>
