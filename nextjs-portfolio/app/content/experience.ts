@@ -7,7 +7,7 @@ export const experience: ExperienceItem[] = [
 		role: "Frontend Developer",
 		startDate: "2026-01-01",
 		endDate: null,
-		skills: ["React", "Typescript"],
+		skills: ["React", "TypeScript"],
 		// Product names are under NDA: describe the work, not the product names
 		description: `Building the frontend of robotic warehouse automation software at **Movu Robotics**, a Belgian company that automates warehouses with autonomous shuttles, lifts and picking robots.
 
@@ -22,13 +22,13 @@ export const experience: ExperienceItem[] = [
 	},
 	{
 		company: "Certifisc",
-		role: "Front-End Developer",
+		role: "Frontend Developer",
 		startDate: "2025-04-17",
 		endDate: "2025-12-31",
 		skills: [
-			"NextJs",
+			"Next.js",
 			"React",
-			"Typescript",
+			"TypeScript",
 			"Tailwind",
 			"Payload CMS",
 			"Resend",
@@ -50,8 +50,8 @@ export const experience: ExperienceItem[] = [
 `,
 	},
 	{
-		company: "Codesense (Consultancy)",
-		role: "Front-End Developer (Consultant)",
+		company: "Codesense (consultancy)",
+		role: "Frontend Developer",
 		startDate: "2022-07-01",
 		endDate: "2025-04-01",
 		skills: [],
@@ -74,33 +74,8 @@ Projects:
 `,
 	},
 	{
-		company: "Digipolis",
-		role: "Front-End Developer",
-		startDate: "2022-07-01",
-		endDate: "2023-05-01",
-		skills: [
-			"Javascript",
-			"React",
-			"React Query",
-			"VS Code",
-			"Cursor",
-			"PrimeReact",
-			"ViteJs",
-			"NextJs",
-			"Tailwind",
-			"HTML",
-			"Git",
-			"SQL Server",
-			"Typescript",
-			"Redux",
-			"TeamCity",
-		],
-		description: `Independently refactored an AngularJS mapping tool to Angular 15, updating the frontend while retaining the backend. Users could draw roadwork zones on the map, triggering notifications to residents in affected areas, ensuring timely localized alerts.
-`,
-	},
-	{
 		company: "AG Solution",
-		role: "Back-End Developer",
+		role: "Backend Developer",
 		startDate: "2020-11-01",
 		endDate: "2022-07-01",
 		skills: [],

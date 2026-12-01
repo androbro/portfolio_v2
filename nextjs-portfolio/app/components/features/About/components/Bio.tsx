@@ -7,20 +7,21 @@ export function Bio() {
 	return (
 		<div className="md:w-2/3 space-y-6">
 			<motion.p className="font-light" {...fadeInUp(0.1)}>
-				I'm a frontend developer with experience in building web and mobile applications using
-				React, React Native, and Angular. My work focuses on creating responsive and user-friendly
-				interfaces.
+				I've been building web and mobile applications since 2020, mostly with React, React Native,
+				Angular and TypeScript. I care about interfaces that feel simple, even when the system
+				behind them isn't.
 			</motion.p>
 
 			<motion.p className="font-light" {...fadeInUp(0.2)}>
-				I prioritize delivering optimal user experiences by considering the audience's needs and
-				project requirements. Currently, I'm expanding my expertise in React and JavaScript to
-				become a full-stack React developer and mentor others in the tech community.
+				Today I'm a frontend developer at Movu Robotics, working on the software that runs automated
+				warehouses: operator interfaces, dashboards and a shared component library. Before that I
+				designed and built the Certifisc website from scratch, and worked as a consultant on
+				logistics and public sector projects.
 			</motion.p>
 
 			<motion.p className="font-light" {...fadeInUp(0.3)}>
-				Beyond coding, I enjoy playing the piano, baking, cooking, and gaming. I also stay updated
-				with the latest tech developments by watching YouTube and following tech news.
+				Outside of work I play piano, cook, tinker with electronics and 3D printing, and travel by
+				camper. And I'm usually building an app that fixes something in my own life.
 			</motion.p>
 		</div>
 	);

@@ -1,31 +1,10 @@
 export function Footer() {
 	return (
-		<footer className="py-8  text-white">
-			<div className="container mx-auto px-4">
-				<div className="flex flex-col md:flex-row items-center justify-between">
-					<div className="mb-4 md:mb-0">
-						<p className="text-sm">Copyright © {new Date().getFullYear()} Koen De Vulder</p>
-					</div>
-					<div className="flex space-x-6">
-						<a
-							href="https://github.com/androbro"
-							target="_blank"
-							rel="noopener noreferrer"
-							className="text-white hover:text-gray-300"
-						>
-							GitHub
-						</a>
-						<a
-							href="https://www.linkedin.com/in/koendevulder/"
-							target="_blank"
-							rel="noopener noreferrer"
-							className="text-white hover:text-gray-300"
-						>
-							LinkedIn
-						</a>
-					</div>
-				</div>
-			</div>
+		<footer className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 border-t border-white/10 px-4 py-8 text-sm text-white/50 sm:flex-row">
+			<p>© {new Date().getFullYear()} Koen De Vulder</p>
+			<a href="#hero" className="transition-colors hover:text-accent">
+				Back to top ↑
+			</a>
 		</footer>
 	);
 }

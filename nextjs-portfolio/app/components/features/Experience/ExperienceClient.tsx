@@ -33,21 +33,31 @@ function formatMonth(date: string): string {
 }
 
 function ExperienceRow({ exp }: { exp: ExperienceItem }) {
+	const isCurrent = exp.endDate === null;
+
 	return (
-		<motion.div className="group border-b border-white/10 pb-12 last:border-0" {...fadeInUp()}>
-			<div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-2">
-				<h3 className="text-4xl md:text-5xl font-light group-hover:text-accent transition-colors">
-					{exp.role}
-				</h3>
-				<span className="text-white/60">
-					{formatMonth(exp.startDate)} - {exp.endDate ? formatMonth(exp.endDate) : "Present"}
-				</span>
-			</div>
-			<span className="text-xl text-white/80 mb-4 block">{exp.company}</span>
-			<div className="text-white/70 max-w-3xl font-light">
+		<motion.li className="relative pb-16 pl-8 last:pb-0 md:pl-12" {...fadeInUp()}>
+			{/* Timeline dot: filled for the current job */}
+			<span
+				className={`absolute top-1.5 -left-[7px] h-3.5 w-3.5 rounded-full border-2 ${
+					isCurrent ? "border-accent bg-accent" : "border-white/40 bg-background"
+				}`}
+				aria-hidden="true"
+			/>
+			<p className="mb-3 flex flex-wrap items-center gap-3 text-sm uppercase tracking-widest text-white/50">
+				{formatMonth(exp.startDate)} - {exp.endDate ? formatMonth(exp.endDate) : "Present"}
+				{isCurrent && (
+					<span className="rounded-full bg-accent/15 px-2.5 py-0.5 text-xs normal-case tracking-normal text-accent">
+						Current
+					</span>
+				)}
+			</p>
+			<h3 className="text-3xl font-light md:text-4xl">{exp.role}</h3>
+			<p className="mt-1 mb-6 text-lg text-accent">{exp.company}</p>
+			<div className="max-w-3xl">
 				<Markdown variant="experience">{exp.description}</Markdown>
 			</div>
-		</motion.div>
+		</motion.li>
 	);
 }
 
@@ -55,14 +65,12 @@ export function ExperienceClient({ experiences }: ExperienceClientProps) {
 	return (
 		<div id="experience" className="flex items-center justify-center py-20">
 			<div className="content-container md:w-4xl lg:w-6xl xl:w-7xl">
-				<div className="relative">
-					<SectionTitle title="Work Experience" />
-					<div className="space-y-12">
-						{experiences.map((exp) => (
-							<ExperienceRow key={`${exp.company}-${exp.startDate}`} exp={exp} />
-						))}
-					</div>
-				</div>
+				<SectionTitle title="Work Experience" />
+				<ol className="ml-2 border-l border-white/15 md:ml-3">
+					{experiences.map((exp) => (
+						<ExperienceRow key={`${exp.company}-${exp.startDate}`} exp={exp} />
+					))}
+				</ol>
 			</div>
 		</div>
 	);

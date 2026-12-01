@@ -99,23 +99,6 @@ input[type="submit"] {
 	color: var(--accent); /* Keep text green */
 }
 
-/* Navigation dot colors */
-.nav-dot-yellow {
-	background-color: #ffd700;
-}
-
-.nav-dot-blue {
-	background-color: #0066ff;
-}
-
-.nav-dot-teal {
-	background-color: #00ffcc;
-}
-
-.nav-dot-purple {
-	background-color: #9933ff;
-}
-
 /* Text styles */
 h1,
 h2,
@@ -142,13 +125,21 @@ section {
 }
 
 @keyframes marquee {
-	0% { transform: translateX(100%); }
-	100% { transform: translateX(-100%); }
+	0% {
+		transform: translateX(100%);
+	}
+	100% {
+		transform: translateX(-100%);
+	}
 }
 
 @keyframes marquee-reverse {
-	0% { transform: translateX(-100%); }
-	100% { transform: translateX(100%); }
+	0% {
+		transform: translateX(-100%);
+	}
+	100% {
+		transform: translateX(100%);
+	}
 }
 
 .animate-marquee {
@@ -164,7 +155,9 @@ section {
 }
 
 @keyframes blink {
-	50% { opacity: 0; }
+	50% {
+		opacity: 0;
+	}
 }
 
 [data-theme="retro"] .modern-only {

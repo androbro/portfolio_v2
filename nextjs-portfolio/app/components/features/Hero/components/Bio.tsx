@@ -1,15 +1,15 @@
 import { motion } from "motion/react";
 
-export function Bio() {
+export function Bio({ company }: { company?: string }) {
 	return (
 		<motion.p
-			className="text-lg md:text-lg max-w-3xl mb-8 text-white/70 font-thin"
+			className="mb-10 max-w-2xl text-xl font-light leading-relaxed text-white/75 md:text-2xl"
 			initial={{ opacity: 0, y: 20 }}
 			animate={{ opacity: 1, y: 0 }}
 			transition={{ duration: 0.8, delay: 0.5 }}
 		>
-			Hi! I'm Koen De Vulder. Aspiring Frontend Composer | Crafting Harmony with React | Fueling
-			Curiosity with Coffee.
+			I build clear, fast interfaces with React and TypeScript
+			{company ? `, currently for the software behind robotic warehouses at ${company}.` : "."}
 		</motion.p>
 	);
 }

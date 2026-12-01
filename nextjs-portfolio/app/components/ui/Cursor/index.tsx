@@ -10,59 +10,23 @@ export function Cursor() {
 	const cursorX = useMotionValue(-100);
 	const cursorY = useMotionValue(-100);
 
-	// Different cursor animations
+	// A small ring that never fills, so it doesn't cover text or buttons
 	const variants: Variants = {
-		// Default cursor state when entering the page
-		cursorEnter: {
-			border: "1px solid var(--accent)",
-			boxShadow: "0 0 1px 0px var(--accent) inset, 0 0 1px 0px var(--accent)",
-			scale: 1,
-			borderRadius: "50%",
-			backgroundColor: "rgba(255, 255, 255, 0)",
-			transition: {
-				duration: 0.2,
-			},
-		},
-		// Cursor state when leaving the page
-		cursorLeave: {
-			scale: 0,
-			border: 0,
-			backgroundColor: "rgba(255, 255, 255, 0)",
-			transition: {
-				duration: 0.2,
-			},
-		},
-		// Cursor state when hovering over buttons
+		cursorEnter: { scale: 1, opacity: 1, transition: { duration: 0.2 } },
+		cursorLeave: { scale: 0, opacity: 0, transition: { duration: 0.2 } },
 		buttonHover: {
-			scale: 1.5,
-			backgroundColor: "var(--accent)",
-			borderRadius: "50%",
-			transition: {
-				type: "spring",
-				mass: 0.5,
-				stiffness: 200,
-				damping: 10,
-			},
+			scale: 2.2,
+			opacity: 1,
+			transition: { type: "spring", mass: 0.5, stiffness: 200, damping: 15 },
 		},
-		// Cursor state when hovering over text
-		textHover: {
-			scale: 2,
-			backgroundColor: "rgba(255, 255, 255, 0.2)",
-			border: "1px solid var(--accent)",
-			transition: {
-				type: "spring",
-				mass: 0.5,
-				stiffness: 200,
-				damping: 10,
-			},
-		},
+		textHover: { scale: 0.5, opacity: 0.8, transition: { duration: 0.15 } },
 	};
 
 	useEffect(() => {
 		// Track mouse movement
 		const mouseMoveHandler = (e: MouseEvent) => {
-			cursorX.set(e.clientX - 12);
-			cursorY.set(e.clientY - 12);
+			cursorX.set(e.clientX - 8);
+			cursorY.set(e.clientY - 8);
 		};
 
 		// Handle cursor entering the page

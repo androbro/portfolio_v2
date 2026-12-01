@@ -2,6 +2,7 @@
 
 import { motion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { buttonPrimary, buttonSecondary } from "./buttonStyles";
 
 interface DownloadResumeButtonProps {
 	variant?: "primary" | "secondary";
@@ -128,23 +129,13 @@ export const DownloadResumeButton: React.FC<DownloadResumeButtonProps> = ({
 		}
 	};
 
-	const baseStyles =
-		"inline-flex items-center justify-center gap-2 px-6 py-3 font-medium transition-all duration-300 ease-in-out disabled:opacity-50 disabled:cursor-not-allowed";
-
-	const variantStyles = {
-		primary:
-			"bg-accent text-background hover:bg-accent/90 hover:scale-105 active:scale-95 shadow-lg hover:shadow-accent/50",
-		secondary:
-			"border-2 border-accent text-accent hover:bg-accent hover:text-background hover:scale-105 active:scale-95",
-	};
-
 	return (
 		<>
 			<div className="relative inline-block" ref={dropdownRef}>
 				<button
 					onClick={() => setIsDropdownOpen(!isDropdownOpen)}
 					disabled={isDownloading}
-					className={`${baseStyles} ${variantStyles[variant]} ${className}`}
+					className={`${variant === "primary" ? buttonPrimary : buttonSecondary} ${className}`}
 					aria-label="Download Resume PDF"
 				>
 					{isDownloading ? (

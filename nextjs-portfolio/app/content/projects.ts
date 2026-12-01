@@ -11,7 +11,7 @@ export const projects: ProjectItem[] = [
 		url: "https://unwindr.app/",
 		image: "/images/projects/unwindr-event-planner.webp",
 		cardImage: "/images/projects/unwindr-event-planner.webp",
-		tags: ["Typescript", "PostHog", "Javascript", "HTML", "Vitest", "ViteJs", "Git"],
+		tags: ["TypeScript", "PostHog", "JavaScript", "HTML", "Vitest", "Vite", "Git"],
 		features: [
 			"Democratic voting system for dates and restaurant selection",
 			"Real-time event-specific chat with emoji reactions",
@@ -74,8 +74,8 @@ Special attention was given to creating an intuitive, frictionless experience. T
 		cardImage: "/images/projects/certifisc-website.webp",
 		tags: [
 			"React",
-			"NextJs",
-			"Typescript",
+			"Next.js",
+			"TypeScript",
 			"Tailwind",
 			"Payload CMS",
 			"Resend",
@@ -166,7 +166,7 @@ The result is a modern, maintainable website that serves as an effective busines
 		repositoryUrl: "https://github.com/androbro/preparation",
 		image: "/images/projects/react-guide.webp",
 		cardImage: "/icons/tech/react.svg",
-		tags: ["React", "ViteJs", ".Net", "C#", "CSS", "HTML", "GitHub"],
+		tags: ["React", "Vite", ".NET", "C#", "CSS", "HTML", "GitHub"],
 		features: [
 			"Direct code comparison: .NET snippets vs. equivalent React code",
 			"Clear explanations of React hooks, state, props, and component lifecycle/functional patterns, contextualized for a .NET audience",
@@ -265,7 +265,7 @@ The result is a modern, maintainable website that serves as an effective busines
 		repositoryUrl: "https://github.com/androbro/Vite-Portfolio",
 		image: "/images/projects/portfolio-v1.webp",
 		cardImage: "/images/projects/portfolio-v1-card.webp",
-		tags: ["Typescript", "ViteJs", "HTML", "Git", "React", "GitHub"],
+		tags: ["TypeScript", "Vite", "HTML", "Git", "React", "GitHub"],
 		features: [
 			"Project showcase section",
 			"Resume download functionality",
@@ -323,7 +323,7 @@ The result is a modern, maintainable website that serves as an effective busines
 			"A React Native mobile app for Zebra devices that validates and tracks cargo items by scanning barcodes as they are loaded onto shipments, ensuring accuracy and security.",
 		image: "/images/projects/cargo-loader.webp",
 		cardImage: "/images/projects/cargo-loader-card.webp",
-		tags: ["Typescript", "Javascript", "Redux", "React", "VS Code", "Storybook"],
+		tags: ["TypeScript", "JavaScript", "Redux", "React", "VS Code", "Storybook"],
 		features: [
 			"Real-time barcode scanning via Zebra device hardware integration.",
 			"Item validation against shipment data.",
@@ -358,7 +358,7 @@ The result is a modern, maintainable website that serves as an effective busines
 			"A React Native mobile app for Zebra devices used during unloading to quickly count cargo by scanning one item for details and then entering stack dimensions.",
 		image: "/images/projects/cargo-counter.webp",
 		cardImage: "/images/projects/cargo-loader-card.webp",
-		tags: ["Typescript", "Javascript", "Redux", "React", "VS Code", "Storybook"],
+		tags: ["TypeScript", "JavaScript", "Redux", "React", "VS Code", "Storybook"],
 		features: [
 			"Barcode scanning for quick product/shipment identification",
 			"Intuitive interface for inputting stack dimensions (rows, height)",
@@ -397,7 +397,7 @@ The result is a modern, maintainable website that serves as an effective busines
 			"A React Native mobile inspection tool for Zebra devices allowing users to scan cargo, record detailed inspection results (issues or approval), and update its status in the logistics workflow.",
 		image: "/images/projects/cargo-inspector.webp",
 		cardImage: "/images/projects/cargo-loader-card.webp",
-		tags: ["Typescript", "Javascript", "Redux", "React", "VS Code", "Storybook"],
+		tags: ["TypeScript", "JavaScript", "Redux", "React", "VS Code", "Storybook"],
 		features: [
 			"Barcode and QR code scanning for precise item identification using Zebra hardware",
 			"Display of item/shipment details pertinent to the inspection task",
@@ -438,7 +438,7 @@ The result is a modern, maintainable website that serves as an effective busines
 			"A web application built with Next.js and PrimeReact for logging and managing various operational issues within a transport company, featuring a highly customizable interface for defining issue types and details.",
 		image: "/images/projects/transport-issue-logger.webp",
 		cardImage: "/images/projects/transport-issue-logger-card.webp",
-		tags: ["Javascript"],
+		tags: ["JavaScript"],
 		features: [
 			"Comprehensive issue logging system for diverse transport-related incidents",
 			"Modern web application architecture using Next.js",
@@ -486,7 +486,7 @@ The result is a modern, maintainable website that serves as an effective busines
 			"An Angular web application utilizing the Google Maps API, enabling city planners or companies to visually map planned road works, automatically identifying and facilitating notifications for affected addresses.",
 		image: "/images/projects/road-work-planner.webp",
 		cardImage: "/images/projects/road-work-planner-card.webp",
-		tags: ["Angular", "Javascript", "Typescript", ".Net", "GitLab", "C#", "VS Code"],
+		tags: ["Angular", "JavaScript", "TypeScript", ".NET", "GitLab", "C#", "VS Code"],
 		features: [
 			"Deep integration with the Google Maps JavaScript API",
 			"Interactive map drawing tools (polygon creation/editing) for defining work zones",

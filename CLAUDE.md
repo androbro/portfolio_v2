@@ -4,7 +4,7 @@ Portfolio site: Next.js 15 app in `nextjs-portfolio/`. There is no CMS: all cont
 
 ## Content
 
-- Edit content in `nextjs-portfolio/app/content/`: `projects.ts` (newest first), `experience.ts` (most recent first, `endDate: null` = current job) and `techStack.ts`. Types are in `types.ts`.
+- Edit content in `nextjs-portfolio/app/content/`: `projects.ts` (newest first), `experience.ts` (most recent first, `endDate: null` = current job, shown as "Currently at …" in the hero) and `techStack.ts` (category labels and order in `techCategories.ts`). Types are in `types.ts`.
 - Long text fields (`fullDescription`, experience `description`) are Markdown, rendered by `app/components/ui/Markdown.tsx`.
 - Images live in `public/images/projects/` and tech icons in `public/icons/tech/`; reference them as `/images/projects/<file>`.
 - The resume PDF (`app/api/resume/route.tsx`) reads the same content files.
@@ -33,6 +33,7 @@ There is no automated test suite. Run in `nextjs-portfolio/`:
 - No CSS-in-JS and no CSS Modules. Global CSS only in `app/globals.css` and `app/components/ui/Cursor/cursor.css`.
 - Retro theme: `data-theme="retro"` on `<html>`. Put retro overrides in `app/globals.css` under `[data-theme="retro"]`. Use the `modern-only` class to hide elements in retro mode.
 - Use `style={{}}` only for runtime values such as motion values. Static styles go in Tailwind classes.
+- Buttons: use `buttonPrimary` / `buttonSecondary` from `app/components/ui/buttonStyles.ts`, don't style buttons by hand.
 - Watch the global rules in `app/globals.css`: every `section` has 6rem side padding, and `body` has `cursor: none` for the custom cursor.
 
 ## Animations

@@ -5,6 +5,15 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useTheme } from "../../ui/ThemeContext";
 
+const MENU_LINKS = [
+	{ href: "/#hero", label: "Home" },
+	{ href: "/#about", label: "About" },
+	{ href: "/#tech-stack", label: "Stack" },
+	{ href: "/#experience", label: "Experience" },
+	{ href: "/#projects", label: "Projects" },
+	{ href: "/#contact", label: "Contact" },
+];
+
 export function Navbar() {
 	const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -143,111 +152,77 @@ export function Navbar() {
 			{/* Side Navigation */}
 			<AnimatePresence>
 				{mobileMenuOpen && (
-					<motion.header
+					<motion.nav
 						ref={menuRef}
-						className="fixed right-0 top-0 h-full w-[300px] bg-black/95 backdrop-blur-md z-40 flex flex-col p-8 pt-24"
+						aria-label="Main menu"
+						className="fixed right-0 top-0 z-40 flex h-full w-full flex-col overflow-y-auto border-l border-white/10 bg-black/95 p-8 pt-28 backdrop-blur-md sm:w-[380px]"
 						initial={{ x: "100%" }}
 						animate={{ x: 0 }}
 						exit={{ x: "100%" }}
-						transition={{ type: "spring", damping: 20, stiffness: 100 }}
+						transition={{ type: "spring", damping: 25, stiffness: 200 }}
 					>
-						{/* Social Links */}
-						<div className="flex flex-col gap-4">
-							<span className="text-white/60 text-sm uppercase tracking-wider">Social</span>
-							<div className="flex flex-col gap-3">
-								<Link
-									onClick={closeMenu}
-									href="https://github.com/androbro"
-									target="_blank"
-									className="text-white hover:text-accent transition-colors"
-								>
-									Github
-								</Link>
-								<Link
-									onClick={closeMenu}
-									href="https://www.linkedin.com/in/koendevulder"
-									target="_blank"
-									className="text-white hover:text-accent transition-colors"
-								>
-									Linkedin
-								</Link>
-							</div>
-						</div>
-
-						{/* Menu Links */}
-						<div className="flex flex-col gap-4 mt-8">
-							<span className="text-white/60 text-sm uppercase tracking-wider">Menu</span>
-							<div className="flex flex-col gap-3">
-								<Link
-									onClick={closeMenu}
-									href="/#hero"
-									className="text-white hover:text-accent transition-colors flex items-center gap-2"
-								>
-									<span className="inline-block w-2 h-2 rounded-full nav-dot-yellow" />
-									Home
-								</Link>
-								<Link
-									onClick={closeMenu}
-									href="/#about"
-									className="text-white hover:text-accent transition-colors flex items-center gap-2"
-								>
-									<span className="inline-block w-2 h-2 rounded-full nav-dot-blue" />
-									About Me
-								</Link>
-								<Link
-									onClick={closeMenu}
-									href="/#tech-stack"
-									className="text-white hover:text-accent transition-colors flex items-center gap-2"
-								>
-									<span className="inline-block w-2 h-2 rounded-full nav-dot-teal" />
-									Tech Stack
-								</Link>
-								<Link
-									onClick={closeMenu}
-									href="/#experience"
-									className="text-white hover:text-accent transition-colors flex items-center gap-2"
-								>
-									<span className="inline-block w-2 h-2 rounded-full nav-dot-teal" />
-									Experience
-								</Link>
-								<Link
-									onClick={closeMenu}
-									href="/#projects"
-									className="text-white hover:text-accent transition-colors flex items-center gap-2"
-								>
-									<span className="inline-block w-2 h-2 rounded-full nav-dot-purple" />
-									Projects
-								</Link>
-							</div>
-						</div>
+						<p className="mb-6 text-xs uppercase tracking-widest text-white/40">Menu</p>
+						<ul className="space-y-4">
+							{MENU_LINKS.map((link, index) => (
+								<li key={link.href}>
+									<Link
+										onClick={closeMenu}
+										href={link.href}
+										className="group flex items-baseline gap-4 text-3xl font-light text-white transition-colors hover:text-accent"
+									>
+										<span className="font-mono text-xs text-accent">
+											{String(index + 1).padStart(2, "0")}
+										</span>
+										{link.label}
+									</Link>
+								</li>
+							))}
+						</ul>
 
 						{/* Theme toggle: on mobile it lives here instead of the fixed button (ThemeToggle) */}
-						<div className="flex flex-col gap-4 mt-8 md:hidden">
-							<span className="text-white/60 text-sm uppercase tracking-wider">Theme</span>
+						<div className="mt-10 md:hidden">
+							<p className="mb-3 text-xs uppercase tracking-widest text-white/40">Theme</p>
 							<button
 								type="button"
 								onClick={() => {
 									toggleTheme();
 									closeMenu();
 								}}
-								className="self-start px-3 py-1.5 text-sm bg-accent text-background font-bold uppercase tracking-wider"
+								className="bg-accent px-3 py-1.5 text-sm font-bold uppercase tracking-wider text-background"
 							>
 								{theme === "modern" ? "Retro Mode" : "Modern Mode"}
 							</button>
 						</div>
 
-						{/* Contact Info */}
-						<div className="flex flex-col gap-4 mt-auto">
-							<span className="text-white/60 text-sm uppercase tracking-wider">Get in touch</span>
+						<div className="mt-auto pt-10">
+							<p className="mb-3 text-xs uppercase tracking-widest text-white/40">Get in touch</p>
 							<a
 								onClick={closeMenu}
 								href="mailto:devulderk@gmail.com"
-								className="text-white hover:text-accent transition-colors"
+								className="mb-4 block text-white transition-colors hover:text-accent"
 							>
 								devulderk@gmail.com
 							</a>
+							<div className="flex gap-6 text-sm text-white/60">
+								<a
+									href="https://github.com/androbro"
+									target="_blank"
+									rel="noopener noreferrer"
+									className="transition-colors hover:text-accent"
+								>
+									GitHub ↗
+								</a>
+								<a
+									href="https://www.linkedin.com/in/koendevulder"
+									target="_blank"
+									rel="noopener noreferrer"
+									className="transition-colors hover:text-accent"
+								>
+									LinkedIn ↗
+								</a>
+							</div>
 						</div>
-					</motion.header>
+					</motion.nav>
 				)}
 			</AnimatePresence>
 		</>

@@ -1,16 +1,22 @@
 import Link from "next/link";
+import { buttonPrimary, buttonSecondary } from "./components/ui/buttonStyles";
 
 export default function NotFound() {
 	return (
-		<div className="content-container flex flex-col items-center justify-center min-h-[70vh] text-center">
-			<h2 className="text-4xl font-bold mb-4">404 - Page Not Found</h2>
-			<p className="text-xl mb-8">The page you're looking for doesn't exist.</p>
-			<Link
-				href="/"
-				className="px-4 py-2 bg-accent text-black rounded-md hover:bg-accent/90 transition-colors"
-			>
-				Return Home
-			</Link>
-		</div>
+		<main className="mx-auto flex min-h-[80vh] max-w-3xl flex-col items-start justify-center px-6 pt-24">
+			<p className="mb-4 font-mono text-sm text-accent">404</p>
+			<h1 className="mb-6 text-5xl font-light md:text-7xl">This page doesn't exist.</h1>
+			<p className="mb-10 text-lg font-light text-white/60">
+				The link may be old, or the page has moved. Let's get you back on track.
+			</p>
+			<div className="flex flex-wrap gap-4">
+				<Link href="/" className={buttonPrimary}>
+					Back to home
+				</Link>
+				<Link href="/#projects" className={buttonSecondary}>
+					See my projects
+				</Link>
+			</div>
+		</main>
 	);
 }

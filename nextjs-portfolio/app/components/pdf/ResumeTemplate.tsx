@@ -1,3 +1,4 @@
+import { TECH_CATEGORIES } from "@/app/content/techCategories";
 import { Document, Image, Link, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
 import type React from "react";
 
@@ -289,15 +290,10 @@ export const ResumeTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
 		{} as Record<string, any[]>,
 	);
 
-	// Category display names
-	const categoryNames: Record<string, string> = {
-		frontend: "Frontend",
-		backend: "Backend",
-		database: "Database",
-		"devops-tools": "DevOps & Tools",
-		mobile: "Mobile",
-		other: "Other",
-	};
+	// Category display names (same labels as the website)
+	const categoryNames: Record<string, string> = Object.fromEntries(
+		TECH_CATEGORIES.map(({ key, label }) => [key, label]),
+	);
 
 	return (
 		<Document>

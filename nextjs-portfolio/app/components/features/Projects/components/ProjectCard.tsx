@@ -14,7 +14,7 @@ interface ProjectCardProps {
 // A card is a plain link to the project page: hover effects are CSS only, so the
 // grid never changes size and nothing can jump.
 export function ProjectCard({ project, index }: ProjectCardProps) {
-	const visibleTags = project.tags.slice(0, 3);
+	const visibleTags = project.tags.slice(0, 2);
 	const hiddenTagCount = project.tags.length - visibleTags.length;
 
 	return (

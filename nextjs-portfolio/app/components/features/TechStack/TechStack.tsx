@@ -1,13 +1,16 @@
+import { TECH_CATEGORIES } from "@/app/content/techCategories";
 import { techStack } from "@/app/content/techStack";
-import { TechStackClient, type TechStackDataType } from "./TechStackClient";
+import { TechStackClient } from "./TechStackClient";
 
-// Group the tech stack by category: { frontend: [...], backend: [...] }
-const techStackByCategory = techStack.reduce<TechStackDataType>((groups, tech) => {
-	groups[tech.category] ??= [];
-	groups[tech.category].push({ name: tech.name, iconUrl: tech.icon ?? "" });
-	return groups;
-}, {});
+// Categories in display order, each with its technologies
+const groups = TECH_CATEGORIES.map(({ key, label }) => ({
+	key,
+	label,
+	techs: techStack
+		.filter((tech) => tech.category === key)
+		.map((tech) => ({ name: tech.name, iconUrl: tech.icon ?? "" })),
+})).filter((group) => group.techs.length > 0);
 
 export function TechStack() {
-	return <TechStackClient techStackData={techStackByCategory} />;
+	return <TechStackClient groups={groups} />;
 }

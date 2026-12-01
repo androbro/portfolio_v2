@@ -1,3 +1,4 @@
+import { buttonPrimary, buttonSecondary } from "@/app/components/ui/buttonStyles";
 import type { ProjectItem } from "@/app/content/types";
 import { motion } from "motion/react";
 import Image from "next/image";
@@ -84,7 +85,7 @@ export function ProjectHero({ project }: { project: ProjectItem }) {
 								href={project.url}
 								target="_blank"
 								rel="noopener noreferrer"
-								className="inline-flex items-center gap-2 bg-accent px-6 py-3 font-medium text-black transition-colors hover:bg-white"
+								className={buttonPrimary}
 							>
 								Visit website <span aria-hidden="true">↗</span>
 							</a>
@@ -94,7 +95,7 @@ export function ProjectHero({ project }: { project: ProjectItem }) {
 								href={project.repositoryUrl}
 								target="_blank"
 								rel="noopener noreferrer"
-								className="inline-flex items-center gap-2 border border-white/30 px-6 py-3 text-white transition-colors hover:border-accent hover:text-accent"
+								className={buttonSecondary}
 							>
 								Source code <span aria-hidden="true">↗</span>
 							</a>

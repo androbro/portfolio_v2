@@ -1,9 +1,10 @@
 .cursor {
 	position: fixed;
-	width: 24px;
-	height: 24px;
+	width: 16px;
+	height: 16px;
 	border-radius: 50%;
-	background-color: var(--accent);
+	border: 1.5px solid var(--accent);
+	background-color: transparent;
 	pointer-events: none;
 	z-index: 9999;
 	mix-blend-mode: difference;
