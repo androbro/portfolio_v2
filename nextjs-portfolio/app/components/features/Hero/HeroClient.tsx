@@ -1,8 +1,6 @@
 "use client";
 
 import { motion } from "motion/react";
-import posthog from "posthog-js";
-import { useEffect } from "react";
 import { DownloadResumeButton } from "../../ui/DownloadResumeButton";
 import { ScrollArrow } from "../../ui/ScrollArrow";
 import { Bio } from "./components/Bio";
@@ -27,12 +25,6 @@ export function HeroClient({
 	backendMonths,
 }: HeroClientProps) {
 	const workHours = useWorkingHours();
-
-	useEffect(() => {
-		posthog.capture("hero_viewed", {
-			projects_count: projectsCount,
-		});
-	}, [projectsCount]);
 
 	return (
 		<div
